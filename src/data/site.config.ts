@@ -42,7 +42,7 @@ export const GISCUS = {
 // ───────────────────────── 访问统计(可选,默认关闭) ─────────────────────────
 // 想启用:去 https://umami.is 注册并添加网站,填入 websiteId,再把 enabled 改成 true。
 export const ANALYTICS = {
-  enabled: false,
+  enabled: true,
   scriptUrl: 'https://cloud.umami.is/script.js',
-  websiteId: '',
+  websiteId: '7c9f2dc9-5988-4bc3-bc9c-2217417ef920',
 };
