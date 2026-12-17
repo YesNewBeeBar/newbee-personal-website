@@ -21,6 +21,10 @@ const projects = (await getCollection('projects')).sort(
             const { title, summary, tags, metrics, link, repo, cover, icon } = project.data;
             const href = link || repo || '';
             const coverSrc = cover ? withBase(cover) : '';
+            // icon 既可以填线性图标名(如 moon),也可以填本地图片路径或网络链接(如 '/images/projects/xxx.png')
+            const iconIsImage =
+              /^(https?:)?\/\//i.test(icon) || icon.startsWith('/') || /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(icon);
+            const iconSrc = iconIsImage ? withBase(icon) : '';
             const delay = (index % 3) * 60;
 
             return (
@@ -30,10 +34,23 @@ const projects = (await getCollection('projects')).sort(
                 data-spotlight
                 style={`--reveal-delay:${delay}ms`}
               >
-                {/* 封面支持本地图片或网络图片链接;垫底的线性图标封面在未填封面或图片加载失败时显示 */}
+                {/* 封面支持本地图片或网络图片链接;垫底的图标封面(线性图标或图标图片)在未填封面或图片加载失败时显示 */}
                 <div class="project-cover">
                   <span class="cover-fallback" aria-hidden="true">
-                    <Icon name={icon} size={36} />
+                    {iconIsImage ? (
+                      <img
+                        class="cover-icon-img"
+                        src={iconSrc}
+                        alt=""
+                        width="72"
+                        height="72"
+                        loading="lazy"
+                        decoding="async"
+                        onerror="this.remove()"
+                      />
+                    ) : (
+                      <Icon name={icon} size={36} />
+                    )}
                   </span>
                   <span class="cover-path num" aria-hidden="true">~/projects/{project.id}</span>
                   {
@@ -181,6 +198,14 @@ const projects = (await getCollection('projects')).sort(
     display: grid;
     place-items: center;
     color: var(--text-muted);
+  }
+
+  /* icon 填的是图片时(例如 18×18 的附加包包图标):放大到 72px 并用像素风渲染保持清晰 */
+  .cover-icon-img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    image-rendering: pixelated;
   }
 
   .cover-path {

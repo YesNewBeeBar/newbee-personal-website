@@ -13,6 +13,6 @@ metrics:
 link: 'https://klpbbs.com/thread-172833-1-1.html'
 repo: ''
 cover: ''
-icon: 'moon'
+icon: '/images/projects/bee-night-vision.png'   # 包图标(18×18 像素图):默认封面中央按像素风放大显示
 order: 3
 ---
