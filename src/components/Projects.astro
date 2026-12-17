@@ -4,7 +4,7 @@ import SectionHeading from './SectionHeading.astro';
 import Icon from './Icon.astro';
 import { withBase } from '../utils/url';
 
-// 按 order 数字从小到大排序(数字越小越靠前),相同时按标题排
+// 按 order 从小到大排序(数字越小越靠前),相同时按标题排
 const projects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, 'zh-CN'),
 );
@@ -14,20 +14,14 @@ const projects = (await getCollection('projects')).sort(
   projects.length > 0 && (
     <section id="projects" class="section">
       <div class="container">
-        <SectionHeading
-          index="02"
-          kicker="PROJECTS"
-          title="项目与作品"
-          subtitle="一些我做过或正在折腾的东西,每一个都对应一个 Markdown 文件。"
-        />
+        <SectionHeading index="02" kicker="PROJECTS" title="项目" />
 
         <div class="project-grid">
           {projects.map((project, index) => {
-            const { title, summary, tags, link, repo, cover } = project.data;
+            const { title, summary, tags, metrics, link, repo, cover, icon } = project.data;
             const href = link || repo || '';
             const coverSrc = cover ? withBase(cover) : '';
-            const initial = Array.from(title.trim())[0] ?? '项';
-            const delay = (index % 3) * 80;
+            const delay = (index % 3) * 60;
 
             return (
               <article
@@ -49,13 +43,8 @@ const projects = (await getCollection('projects')).sort(
                   </div>
                 ) : (
                   <div class="project-cover is-fallback" aria-hidden="true">
-                    <span class="cover-dots">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                    <span class="cover-initial">{initial}</span>
-                    <span class="cover-code">~/projects/{project.id}</span>
+                    <Icon name={icon} size={36} />
+                    <span class="cover-path num">~/projects/{project.id}</span>
                   </div>
                 )}
 
@@ -72,20 +61,25 @@ const projects = (await getCollection('projects')).sort(
                     </h3>
                     {href && (
                       <span class="project-arrow" aria-hidden="true">
-                        <Icon name="lucide:arrow-up-right" size={18} />
+                        <Icon name="arrow-up-right" size={18} />
                       </span>
                     )}
                   </div>
 
                   {summary && <p class="project-summary">{summary}</p>}
 
-                  {tags.length > 0 && (
-                    <ul class="project-tags" aria-label="技术栈">
-                      {tags.map((tag) => (
-                        <li class="tag">{tag}</li>
+                  {metrics.length > 0 && (
+                    <ul class="project-metrics" aria-label="关键数据">
+                      {metrics.map((metric) => (
+                        <li>
+                          <span class="metric-value num">{metric.value}</span>
+                          <span class="metric-label">{metric.label}</span>
+                        </li>
                       ))}
                     </ul>
                   )}
+
+                  {tags.length > 0 && <p class="project-tags num">{tags.join(' / ')}</p>}
 
                   {(link || repo) && (
                     <div class="project-links">
@@ -96,7 +90,8 @@ const projects = (await getCollection('projects')).sort(
                           rel="noopener noreferrer"
                           class="project-link"
                         >
-                          <Icon name="lucide:external-link" size={14} /> 在线预览
+                          在线预览
+                          <Icon name="arrow-up-right" size={14} />
                         </a>
                       )}
                       {repo && (
@@ -106,7 +101,8 @@ const projects = (await getCollection('projects')).sort(
                           rel="noopener noreferrer"
                           class="project-link"
                         >
-                          <Icon name="simple-icons:github" size={14} /> 源码
+                          源码
+                          <Icon name="arrow-up-right" size={14} />
                         </a>
                       )}
                     </div>
@@ -124,25 +120,24 @@ const projects = (await getCollection('projects')).sort(
 <style>
   .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gutter);
   }
 
   .project-card {
     position: relative;
+    grid-column: span 12;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.018));
-    border: 1px solid var(--border);
-    border-radius: 20px;
+    background: var(--surface-1);
+    border-radius: var(--radius-lg);
     transition:
-      transform 0.4s var(--ease),
-      border-color 0.35s,
-      box-shadow 0.4s var(--ease);
+      background-color 0.25s ease,
+      transform 0.3s var(--ease);
   }
 
-  /* 跟随鼠标的高光层(高光位置由 main.ts 写入 --mx / --my) */
+  /* 跟随鼠标的低对比度高光(位置由 main.ts 写入 --mx / --my) */
   .project-card::before {
     content: '';
     position: absolute;
@@ -150,117 +145,47 @@ const projects = (await getCollection('projects')).sort(
     z-index: 0;
     pointer-events: none;
     background: radial-gradient(
-      360px circle at var(--mx, 50%) var(--my, 0%),
-      rgb(var(--accent-rgb) / 0.15),
-      transparent 62%
+      320px circle at var(--mx, 50%) var(--my, 0%),
+      rgb(255 255 255 / 0.05),
+      transparent 65%
     );
-    border-radius: inherit;
     opacity: 0;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.3s ease;
   }
 
   .project-card:hover {
-    border-color: rgb(var(--accent-rgb) / 0.42);
-    box-shadow:
-      0 26px 50px -28px rgb(0 0 0 / 0.85),
-      0 0 40px -18px rgb(var(--accent-rgb) / 0.45);
-    transform: translateY(-5px);
+    background: var(--surface-2);
+    transform: translateY(-2px);
   }
 
   .project-card:hover::before {
     opacity: 1;
   }
 
-  /* 封面区:有图片用图片,没有图片用自动生成的渐变封面 */
+  /* 封面:有图片用图片,没有图片用中性底 + 单色线性图标 */
   .project-cover {
     position: relative;
     z-index: 1;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-bottom: 1px solid var(--border);
   }
 
   .project-cover.is-fallback {
     display: grid;
     place-items: center;
-    background:
-      radial-gradient(120% 140% at 12% 0%, rgb(var(--accent-rgb) / 0.24), transparent 55%),
-      linear-gradient(140deg, #0d1719 0%, #0a1214 55%, #0e191b 100%);
+    color: var(--text-muted);
+    background: #0e1013;
   }
 
-  .project-cover.is-fallback::before {
-    content: '';
+  .cover-path {
     position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-    background-size: 28px 28px;
-    -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 80%);
-    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 80%);
-  }
-
-  .project-cover.is-fallback::after {
-    content: '';
-    position: absolute;
-    right: -14%;
-    bottom: -30%;
-    width: 58%;
-    aspect-ratio: 1;
-    border: 1px dashed rgb(var(--accent-rgb) / 0.28);
-    border-radius: 50%;
-    box-shadow:
-      0 0 0 34px rgb(var(--accent-rgb) / 0.045),
-      0 0 0 70px rgb(var(--accent-rgb) / 0.03);
-  }
-
-  .cover-dots {
-    position: absolute;
-    top: 14px;
-    left: 16px;
-    z-index: 1;
-    display: flex;
-    gap: 6px;
-  }
-
-  .cover-dots i {
-    width: 8px;
-    height: 8px;
-    background: rgb(255 255 255 / 0.18);
-    border-radius: 50%;
-  }
-
-  .cover-dots i:first-child {
-    background: rgb(var(--accent-rgb) / 0.78);
-  }
-
-  .cover-initial {
-    position: relative;
-    z-index: 1;
-    font-size: clamp(3rem, 6vw, 4rem);
-    font-weight: 800;
-    line-height: 1;
-    color: rgb(var(--accent-strong) / 0.9);
-    text-shadow: 0 10px 40px rgb(var(--accent-rgb) / 0.35);
-    transform: translateY(2px);
-    transition: transform 0.5s var(--ease);
-  }
-
-  .project-card:hover .cover-initial {
-    transform: translateY(-2px) scale(1.04);
-  }
-
-  .cover-code {
-    position: absolute;
-    bottom: 12px;
-    left: 16px;
-    z-index: 1;
-    max-width: calc(100% - 32px);
+    bottom: var(--space-4);
+    left: var(--space-5);
+    max-width: calc(100% - 40px);
     overflow: hidden;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.02em;
-    color: rgb(255 255 255 / 0.36);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    color: var(--text-muted);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -269,11 +194,6 @@ const projects = (await getCollection('projects')).sort(
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.65s var(--ease);
-  }
-
-  .project-card:hover .project-cover.has-image img {
-    transform: scale(1.05);
   }
 
   /* 文字区域 */
@@ -283,40 +203,36 @@ const projects = (await getCollection('projects')).sort(
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 12px;
-    padding: 22px 22px 20px;
+    gap: var(--space-4);
+    padding: var(--space-5);
   }
 
   .project-head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 14px;
+    gap: var(--space-3);
   }
 
   .project-title {
-    font-size: 1.12rem;
-    font-weight: 650;
+    font-size: 1.0625rem;
+    font-weight: 600;
     line-height: 1.45;
     letter-spacing: -0.015em;
     color: var(--text);
   }
 
   .project-title a {
-    transition: color 0.25s;
+    transition: color 0.2s ease;
   }
 
-  /* 让标题链接的点击区域铺满整张卡片,点卡片任意位置都能打开项目 */
+  /* 标题链接的点击区域铺满整张卡片,点卡片任意位置都能打开项目 */
   .project-title a::after {
     content: '';
     position: absolute;
     inset: 0;
     z-index: 2;
-    border-radius: 20px;
-  }
-
-  .project-card:hover .project-title a {
-    color: var(--accent-strong);
+    border-radius: var(--radius-lg);
   }
 
   .project-arrow {
@@ -325,63 +241,69 @@ const projects = (await getCollection('projects')).sort(
     display: grid;
     flex: none;
     place-items: center;
-    width: 34px;
-    height: 34px;
-    color: var(--text-secondary);
-    background: rgb(255 255 255 / 0.03);
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    width: 24px;
+    height: 24px;
+    margin-top: 0;
+    color: var(--text-muted);
     transition:
-      color 0.25s,
-      border-color 0.25s,
-      background-color 0.25s,
-      transform 0.35s var(--ease);
+      color 0.2s ease,
+      transform 0.25s var(--ease);
   }
 
   .project-card:hover .project-arrow {
-    color: var(--accent-contrast);
-    background: var(--accent);
-    border-color: transparent;
+    color: var(--text);
     transform: translate(2px, -2px);
   }
 
   .project-summary {
-    flex: 1;
-    font-size: 0.925rem;
-    line-height: 1.8;
+    font-size: 0.9375rem;
+    line-height: 1.75;
     color: var(--text-secondary);
+  }
+
+  /* 关键数据:等宽数字 + 小号说明,用更浅一层的底色和正文区分 */
+  .project-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    background: rgb(255 255 255 / 0.035);
+    border-radius: var(--radius-md);
+  }
+
+  .project-metrics li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .metric-value {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .metric-label {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--text-muted);
   }
 
   .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .tag {
-    padding: 4px 9px;
-    font-family: var(--font-mono);
-    font-size: 0.71rem;
+    font-size: 0.75rem;
     line-height: 1.5;
-    letter-spacing: 0.01em;
-    color: var(--text-secondary);
-    background: rgb(255 255 255 / 0.04);
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    transition: border-color 0.25s;
-  }
-
-  .project-card:hover .tag {
-    border-color: rgb(var(--accent-rgb) / 0.22);
+    color: var(--text-muted);
   }
 
   .project-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    padding-top: 14px;
-    margin-top: 2px;
-    border-top: 1px dashed var(--border);
+    gap: var(--space-5);
+    margin-top: auto;
+    padding-top: var(--space-1);
   }
 
   .project-link {
@@ -389,23 +311,37 @@ const projects = (await getCollection('projects')).sort(
     z-index: 3;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 11px;
-    font-size: 0.82rem;
+    gap: var(--space-1);
+    font-size: 0.8125rem;
+    font-weight: 500;
     line-height: 1.5;
     color: var(--text-secondary);
-    background: rgb(255 255 255 / 0.03);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    transition:
-      color 0.25s,
-      border-color 0.25s,
-      background-color 0.25s;
+    transition: color 0.2s ease;
   }
 
   .project-link:hover {
-    color: var(--accent-strong);
-    background: rgb(var(--accent-rgb) / 0.08);
-    border-color: rgb(var(--accent-rgb) / 0.45);
+    color: var(--text);
+  }
+
+  @media (min-width: 980px) {
+    .project-card {
+      grid-column: span 4;
+    }
+  }
+
+  @media (min-width: 640px) and (max-width: 979px) {
+    .project-card {
+      grid-column: span 6;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .project-body {
+      padding: var(--space-4);
+    }
+
+    .cover-path {
+      left: var(--space-4);
+    }
   }
 </style>

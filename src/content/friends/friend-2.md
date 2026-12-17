@@ -1,7 +1,7 @@
 ---
-name: '小林的实验室'
+name: '独立开发日志'
 url: 'https://example.com'
 avatar: ''
-description: '一个喜欢折腾各种小东西的地方,记录日常的灵感与踩坑。'
+description: '一个人做产品的过程记录:需求验证、开发与上线数据。'
 order: 2
 ---

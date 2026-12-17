@@ -1,61 +1,82 @@
 /* ==========================================================================
-   全局样式 · 设计变量与通用组件
-   - 配色:深色底 + 一种强调色(可在导航栏切换 4 套预设)
-   - 想微调颜色,改下面 :root 和 [data-accent] 里的变量即可
+   全局样式 · 设计系统
+   - 颜色:中性深灰阶 + 1 个强调色(仅用于主按钮、导航当前项、序号、状态点)
+   - 栅格:12 列 / 1200px 容器 / 24px 列间距;间距全部取自 8px 刻度变量
+   - 字体:英文与正文 Inter(无衬线),数字、日期、代码 JetBrains Mono(等宽,等宽数字)
+   - 层级:靠留白和卡片底色区分,不用装饰性描边、渐变和发光
    ========================================================================== */
 
 :root {
   color-scheme: dark;
 
-  /* 底色与文字 */
-  --bg: #070a0b;
-  --text: #e9eff1;
-  --text-secondary: #a6b4b8;
-  --text-muted: #73848a;
+  /* ── 颜色 ─────────────────────────────────────────────────────────── */
+  --bg: #0a0b0d;
+  --surface-1: #121417; /* 卡片 */
+  --surface-2: #171a1e; /* 卡片悬停 / 次级按钮 */
+  --surface-3: #1e2227; /* 小标签底座 / 图标底座 */
+  --text: #f2f4f5;
+  --text-secondary: #a4acb4;
+  --text-muted: #6f7881;
+  --line: rgb(255 255 255 / 0.07);
 
-  /* 玻璃 / 边框 */
-  --surface: rgb(255 255 255 / 0.035);
-  --border: rgb(255 255 255 / 0.08);
-  --border-strong: rgb(255 255 255 / 0.14);
+  /* ── 强调色(默认 mono 黑白灰) ──────────────────────────────────────── */
+  --accent: #f2f4f5;
+  --accent-hover: #ffffff;
+  --accent-rgb: 242 244 245;
+  --accent-contrast: #0a0b0d;
 
-  /* 强调色(默认:青绿 emerald) */
-  --accent: #34d399;
-  --accent-rgb: 52 211 153;
-  --accent-strong: #6ee7b7;
-  --accent-contrast: #04130d;
-
-  /* 字体 */
+  /* ── 字体 ─────────────────────────────────────────────────────────── */
   --font-sans: 'Inter Variable', 'Inter', 'PingFang SC', 'HarmonyOS Sans SC', 'Noto Sans SC',
     'Microsoft YaHei', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Code',
     'SFMono-Regular', Consolas, monospace;
 
-  /* 尺寸 */
-  --header-h: 70px;
-  --container: 1120px;
+  /* ── 间距刻度(8px 基准:4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96) ──── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* ── 栅格与布局 ────────────────────────────────────────────────────── */
+  --container: 1200px;
+  --gutter: clamp(16px, 2.4vw, 24px);
+  --header-h: 72px;
+  --section-pad: clamp(56px, 8vw, 96px);
+
+  /* ── 圆角 ─────────────────────────────────────────────────────────── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ── 强调色预设 ─────────────────────────────────────────────────────────── */
+/* ── 强调色预设(默认 mono 在 :root 里) ─────────────────────────────────── */
+:root[data-accent='emerald'] {
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-rgb: 52 211 153;
+  --accent-contrast: #04130d;
+}
+
 :root[data-accent='violet'] {
   --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
   --accent-rgb: 167 139 250;
-  --accent-strong: #c4b5fd;
   --accent-contrast: #130722;
 }
 
 :root[data-accent='amber'] {
   --accent: #fbbf24;
+  --accent-hover: #fcd34d;
   --accent-rgb: 251 191 36;
-  --accent-strong: #fcd34d;
   --accent-contrast: #1d1302;
-}
-
-:root[data-accent='mono'] {
-  --accent: #e2e8ea;
-  --accent-rgb: 226 232 234;
-  --accent-strong: #ffffff;
-  --accent-contrast: #0a0d0e;
 }
 
 /* ── 基础重置 ───────────────────────────────────────────────────────────── */
@@ -71,18 +92,20 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 18px);
+  scroll-padding-top: calc(var(--header-h) + var(--space-4));
   -webkit-text-size-adjust: 100%;
-  scrollbar-color: rgb(255 255 255 / 0.16) transparent;
+  scrollbar-color: rgb(255 255 255 / 0.14) transparent;
 }
 
 body {
   min-height: 100vh;
-  background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.75;
+  line-height: 1.7;
+  background-color: var(--bg);
+  background-image: radial-gradient(72rem 36rem at 50% -14rem, rgb(255 255 255 / 0.04), transparent 70%);
+  background-repeat: no-repeat;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -120,7 +143,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -131,8 +154,8 @@ p {
 }
 
 ::selection {
-  background: rgb(var(--accent-rgb) / 0.32);
-  color: #fff;
+  color: #ffffff;
+  background: rgb(var(--accent-rgb) / 0.28);
 }
 
 :focus-visible {
@@ -151,26 +174,49 @@ p {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.12);
   border: 3px solid var(--bg);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--accent-rgb) / 0.5);
+  background: rgb(255 255 255 / 0.24);
 }
 
-/* ── 通用工具类 ─────────────────────────────────────────────────────────── */
+/* ── 布局与栅格 ─────────────────────────────────────────────────────────── */
 .container {
   width: 100%;
   max-width: var(--container);
   margin-inline: auto;
-  padding-inline: clamp(20px, 5vw, 40px);
+  padding-inline: var(--gutter);
 }
 
 .section {
   position: relative;
-  padding-block: clamp(52px, 6.5vw, 82px);
+  padding-block: var(--section-pad);
+}
+
+/* 12 列栅格:在组件里用 grid-column: span N 分配列数 */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+/* ── 通用工具类 ─────────────────────────────────────────────────────────── */
+.icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+/* 等宽数字 / 英文标签:字体 JetBrains Mono + 等宽数字对齐 */
+.num,
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: -0.01em;
 }
 
 .sr-only {
@@ -187,14 +233,15 @@ p {
 
 .skip-link {
   position: fixed;
-  top: 10px;
-  left: 10px;
+  top: var(--space-2);
+  left: var(--space-2);
   z-index: 300;
-  padding: 10px 16px;
-  font-weight: 600;
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--accent-contrast);
   background: var(--accent);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   transform: translateY(-220%);
   transition: transform 0.2s var(--ease);
 }
@@ -203,57 +250,19 @@ p {
   transform: none;
 }
 
-.icon {
-  display: inline-block;
-  flex: none;
-  vertical-align: middle;
-}
-
-/* ── 页面环境背景(固定在最底层) ─────────────────────────────────────────── */
-.backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  background: var(--bg);
-}
-
-.backdrop::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(62rem 44rem at 10% -10%, rgb(var(--accent-rgb) / 0.17), transparent 62%),
-    radial-gradient(46rem 34rem at 102% 8%, rgb(var(--accent-rgb) / 0.07), transparent 60%),
-    radial-gradient(54rem 40rem at 50% 118%, rgb(var(--accent-rgb) / 0.08), transparent 62%);
-}
-
-.backdrop::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(ellipse 85% 58% at 50% 0%, #000 18%, transparent 76%);
-  mask-image: radial-gradient(ellipse 85% 58% at 50% 0%, #000 18%, transparent 76%);
-}
-
 /* ── 滚动显现动画(由 src/scripts/main.ts 触发) ───────────────────────────── */
 .js [data-reveal] {
   opacity: 0;
 }
 
 .js [data-reveal].is-revealed {
-  animation: reveal-up 0.72s var(--ease) var(--reveal-delay, 0ms) both;
+  animation: reveal-up 0.6s var(--ease) var(--reveal-delay, 0ms) both;
 }
 
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -266,25 +275,22 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 22px;
-  font-size: 0.94rem;
-  font-weight: 560;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
+  gap: var(--space-2);
+  height: 44px;
+  padding: 0 var(--space-5);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
   white-space: nowrap;
-  border: 1px solid transparent;
   border-radius: 999px;
   transition:
-    transform 0.3s var(--ease),
-    background-color 0.3s,
-    border-color 0.3s,
-    box-shadow 0.3s,
-    color 0.3s;
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.25s var(--ease);
 }
 
 .btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .btn:active {
@@ -294,54 +300,26 @@ p {
 .btn-primary {
   color: var(--accent-contrast);
   background: var(--accent);
-  box-shadow: 0 10px 30px -12px rgb(var(--accent-rgb) / 0.65);
 }
 
 .btn-primary:hover {
-  background: var(--accent-strong);
-  box-shadow: 0 16px 36px -12px rgb(var(--accent-rgb) / 0.75);
+  background: var(--accent-hover);
 }
 
-.btn-ghost {
+.btn-secondary {
   color: var(--text);
-  background: rgb(255 255 255 / 0.035);
-  border-color: var(--border-strong);
+  background: var(--surface-2);
 }
 
-.btn-ghost:hover {
-  color: #fff;
-  background: rgb(var(--accent-rgb) / 0.08);
-  border-color: rgb(var(--accent-rgb) / 0.55);
-}
-
-/* ── 小标签 ─────────────────────────────────────────────────────────────── */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  font-size: 0.78rem;
-  line-height: 1.4;
-  color: var(--text-secondary);
-  background: rgb(255 255 255 / 0.038);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  transition:
-    border-color 0.25s,
-    color 0.25s,
-    background-color 0.25s;
-}
-
-.chip:hover {
-  color: var(--text);
-  border-color: rgb(var(--accent-rgb) / 0.45);
+.btn-secondary:hover {
+  background: var(--surface-3);
 }
 
 /* ── 社交图标按钮(首页、联系我共用) ─────────────────────────────────────── */
 .social-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .social-link {
@@ -350,42 +328,38 @@ p {
   width: 40px;
   height: 40px;
   color: var(--text-secondary);
-  background: rgb(255 255 255 / 0.03);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  background: var(--surface-1);
+  border-radius: var(--radius-md);
   transition:
-    transform 0.3s var(--ease),
-    color 0.25s,
-    border-color 0.25s,
-    background-color 0.25s,
-    box-shadow 0.3s;
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s var(--ease);
 }
 
 .social-link:hover {
-  color: var(--accent-strong);
-  background: rgb(var(--accent-rgb) / 0.09);
-  border-color: rgb(var(--accent-rgb) / 0.5);
-  box-shadow: 0 10px 24px -12px rgb(var(--accent-rgb) / 0.7);
-  transform: translateY(-3px);
+  color: var(--text);
+  background: var(--surface-3);
+  transform: translateY(-1px);
 }
 
-/* ── 板块标题(编号 + 英文小标 + 中文大标题) ───────────────────────────────── */
+/* ── 板块标题(序号 + 英文小标 + 中文标题 + 说明) ───────────────────────── */
 .sec-head {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: var(--space-3);
   max-width: 720px;
-  margin-bottom: clamp(30px, 4vw, 46px);
+  margin-bottom: var(--space-7);
 }
 
 .sec-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  line-height: 1;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
@@ -395,23 +369,89 @@ p {
 }
 
 .sec-kicker .rule {
-  width: 36px;
+  width: 24px;
   height: 1px;
-  background: linear-gradient(to right, rgb(var(--accent-rgb) / 0.85), transparent);
+  background: var(--text-muted);
+  opacity: 0.5;
 }
 
 .sec-title {
-  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--text);
 }
 
 .sec-sub {
-  max-width: 620px;
+  max-width: 600px;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+/* ── Markdown 正文(about.md 的正文由这里渲染) ─────────────────────────── */
+.markdown > * + * {
+  margin-top: var(--space-4);
+}
+
+.markdown p {
   font-size: 1rem;
   line-height: 1.85;
   color: var(--text-secondary);
+}
+
+.markdown > p:first-child {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.markdown strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.markdown a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--accent-rgb) / 0.55);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.markdown a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.markdown ul,
+.markdown ol {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.25em;
+  color: var(--text-secondary);
+}
+
+.markdown ul {
+  list-style: disc;
+}
+
+.markdown ol {
+  list-style: decimal;
+}
+
+.markdown li::marker {
+  color: var(--text-muted);
+}
+
+.markdown code {
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: var(--text);
+  background: var(--surface-2);
+  border-radius: 6px;
 }
 
 /* ── 减弱动效偏好 ───────────────────────────────────────────────────────── */

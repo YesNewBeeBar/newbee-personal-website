@@ -1,24 +1,26 @@
 ---
-import { SITE, SOCIALS } from '../data/site.config';
+import { getProfile } from '../utils/content';
 import Icon from './Icon.astro';
 
+const profile = (await getProfile()).data;
 const year = new Date().getFullYear();
-const socials = (SOCIALS ?? []).filter((item: any) => item && item.href);
-const range = year > SITE.since ? `${SITE.since}–${year}` : `${year}`;
+const socials = (profile.socials ?? []).filter((item) => item && item.href);
+const range = year > profile.since ? `${profile.since}–${year}` : `${year}`;
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
     <p class="footer-copy">
-      © {range} <span class="footer-name">{SITE.title}</span> · 用
-      <span class="footer-heart" aria-hidden="true">♥</span><span class="sr-only">心</span> 与 Astro 搭建
+      © {range} <span class="footer-name">{profile.name}</span>
+      <span class="footer-sep" aria-hidden="true">/</span>
+      <span class="footer-meta num">Astro · GitHub Pages</span>
     </p>
 
     <div class="footer-right">
       {
         socials.length > 0 && (
           <ul class="footer-socials" aria-label="社交链接">
-            {socials.map((item: any) => (
+            {socials.map((item) => (
               <li>
                 <a
                   href={item.href}
@@ -35,9 +37,8 @@ const range = year > SITE.since ? `${SITE.since}–${year}` : `${year}`;
           </ul>
         )
       }
-      <span class="footer-note">Deployed on GitHub Pages</span>
       <a href="#home" class="footer-top" aria-label="回到页面顶部">
-        <Icon name="lucide:arrow-up" size={15} />
+        <Icon name="arrow-up" size={14} />
         回到顶部
       </a>
     </div>
@@ -46,10 +47,8 @@ const range = year > SITE.since ? `${SITE.since}–${year}` : `${year}`;
 
 <style>
   .site-footer {
-    position: relative;
-    padding: 28px 0 34px;
-    margin-top: clamp(8px, 2vw, 20px);
-    border-top: 1px solid var(--border);
+    padding-block: var(--space-5) var(--space-6);
+    border-top: 1px solid var(--line);
   }
 
   .footer-inner {
@@ -57,12 +56,16 @@ const range = year > SITE.since ? `${SITE.since}–${year}` : `${year}`;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 14px 24px;
+    gap: var(--space-4) var(--space-6);
   }
 
   .footer-copy {
-    font-size: 0.82rem;
-    line-height: 1.7;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.8125rem;
+    line-height: 1.6;
     color: var(--text-muted);
   }
 
@@ -70,20 +73,24 @@ const range = year > SITE.since ? `${SITE.since}–${year}` : `${year}`;
     color: var(--text-secondary);
   }
 
-  .footer-heart {
-    color: var(--accent);
+  .footer-sep {
+    opacity: 0.5;
+  }
+
+  .footer-meta {
+    font-size: 0.75rem;
   }
 
   .footer-right {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px 16px;
+    gap: var(--space-4);
   }
 
   .footer-socials {
     display: flex;
-    gap: 4px;
+    gap: var(--space-1);
   }
 
   .footer-social {
@@ -92,35 +99,29 @@ const range = year > SITE.since ? `${SITE.since}–${year}` : `${year}`;
     width: 32px;
     height: 32px;
     color: var(--text-muted);
-    border-radius: 9px;
+    border-radius: var(--radius-sm);
     transition:
-      color 0.25s,
-      background-color 0.25s;
+      color 0.2s ease,
+      background-color 0.2s ease;
   }
 
   .footer-social:hover {
-    color: var(--accent-strong);
-    background: rgb(var(--accent-rgb) / 0.09);
-  }
-
-  .footer-note {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
+    color: var(--text);
+    background: var(--surface-2);
   }
 
   .footer-top {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    font-size: 0.8rem;
+    gap: var(--space-1);
+    font-size: 0.8125rem;
+    line-height: 1.5;
     color: var(--text-secondary);
-    transition: color 0.25s;
+    transition: color 0.2s ease;
   }
 
   .footer-top:hover {
-    color: var(--accent-strong);
+    color: var(--text);
   }
 
   @media (max-width: 640px) {

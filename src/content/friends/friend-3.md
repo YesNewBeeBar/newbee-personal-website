@@ -1,7 +1,7 @@
 ---
-name: '慢慢写的博客'
+name: '系统设计小抄'
 url: 'https://example.com'
 avatar: ''
-description: '不着急,慢慢写。关于阅读、生活与一些突然冒出来的想法。'
+description: '用图解拆解后端架构与数据库设计,每周一更。'
 order: 3
 ---
