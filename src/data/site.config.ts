@@ -25,7 +25,7 @@ export const GUESTBOOK = {
 };
 
 /**
- * 接入 Giscus(完整步骤见 README「开启留言板」):
+ * 接入 Giscus(完整步骤见 EDITING.md「开启留言板」):
  *  1. 仓库 YesNewBeeBar/newbee-personal-website 已经是 Public;到 Settings → Features 勾选 Discussions。
  *  2. 在 Discussions 里新建一个 Announcements 类型的分类,例如 Announcements。
  *  3. 打开 https://giscus.app ,输入 YesNewBeeBar/newbee-personal-website,选择该分类。
