@@ -74,11 +74,11 @@ socials:
     href: 'https://ifdian.net/a/bakaBee'
   - label: '邮箱'
     icon: 'mail'
-    href: 'mailto:ctn_captain@163.com'
+    href: 'mailto:kubitnb@qq.com'
 
 # ── 联系我板块 ──────────────────────────────────────────────────────
 contact:
   title: '有项目或合作意向?'
   description: '可以通过 B 站私信、苦力怕论坛或邮件联系我;Bug 与功能建议请优先在 GitHub Issues 反馈。'
-  email: 'ctn_captain@163.com'     # 留空 '' 则不显示邮件按钮
+  email: 'kubitnb@qq.com'     # 留空 '' 则不显示邮件按钮
 ---
