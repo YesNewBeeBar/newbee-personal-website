@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout title="页面走丢了 · 404">
+  <div class="backdrop" aria-hidden="true"></div>
+  <main class="notfound">
+    <div class="container notfound-inner">
+      <p class="notfound-code" aria-hidden="true">404</p>
+      <h1 class="notfound-title">页面走丢了</h1>
+      <p class="notfound-desc">你访问的地址不存在,或者已经被搬到了别的地方。</p>
+      <a class="btn btn-primary" href={withBase('/')}>
+        <Icon name="lucide:arrow-left" size={16} />
+        回到首页
+      </a>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .notfound {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding-block: 64px;
+    text-align: center;
+  }
+
+  .notfound-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .notfound-code {
+    padding-bottom: 0.06em;
+    font-family: var(--font-mono);
+    font-size: clamp(5rem, 16vw, 9rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: transparent;
+    background: linear-gradient(120deg, #ffffff 15%, var(--accent-strong) 55%, var(--accent) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .notfound-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .notfound-desc {
+    max-width: 26em;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+  }
+</style>

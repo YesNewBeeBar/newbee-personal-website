@@ -1,0 +1,132 @@
+---
+import { SITE, SOCIALS } from '../data/site.config';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+const socials = (SOCIALS ?? []).filter((item: any) => item && item.href);
+const range = year > SITE.since ? `${SITE.since}–${year}` : `${year}`;
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-copy">
+      © {range} <span class="footer-name">{SITE.title}</span> · 用
+      <span class="footer-heart" aria-hidden="true">♥</span><span class="sr-only">心</span> 与 Astro 搭建
+    </p>
+
+    <div class="footer-right">
+      {
+        socials.length > 0 && (
+          <ul class="footer-socials" aria-label="社交链接">
+            {socials.map((item: any) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="footer-social"
+                  target={String(item.href).startsWith('http') ? '_blank' : undefined}
+                  rel={String(item.href).startsWith('http') ? 'noopener noreferrer' : undefined}
+                  aria-label={item.label}
+                  title={item.label}
+                >
+                  <Icon name={item.icon} size={16} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <span class="footer-note">Deployed on GitHub Pages</span>
+      <a href="#home" class="footer-top" aria-label="回到页面顶部">
+        <Icon name="lucide:arrow-up" size={15} />
+        回到顶部
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    padding: 28px 0 34px;
+    margin-top: clamp(8px, 2vw, 20px);
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+  }
+
+  .footer-copy {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .footer-name {
+    color: var(--text-secondary);
+  }
+
+  .footer-heart {
+    color: var(--accent);
+  }
+
+  .footer-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: 4px;
+  }
+
+  .footer-social {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    color: var(--text-muted);
+    border-radius: 9px;
+    transition:
+      color 0.25s,
+      background-color 0.25s;
+  }
+
+  .footer-social:hover {
+    color: var(--accent-strong);
+    background: rgb(var(--accent-rgb) / 0.09);
+  }
+
+  .footer-note {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+
+  .footer-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    transition: color 0.25s;
+  }
+
+  .footer-top:hover {
+    color: var(--accent-strong);
+  }
+
+  @media (max-width: 640px) {
+    .footer-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

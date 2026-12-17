@@ -1,0 +1,486 @@
+---
+import { SITE, ACCENTS } from '../data/site.config';
+import Icon from './Icon.astro';
+
+interface NavItem {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  items: NavItem[];
+}
+
+const { items } = Astro.props;
+
+// 四套强调色预设(与 global.css 里的 [data-accent] 变量一一对应)
+const ACCENT_META = [
+  { id: 'emerald', name: '青绿', color: '#34d399' },
+  { id: 'violet', name: '蓝紫', color: '#a78bfa' },
+  { id: 'amber', name: '暖橙', color: '#fbbf24' },
+  { id: 'mono', name: '黑白灰', color: '#e2e8ea' },
+];
+const accentOptions = ACCENT_META.filter((item) => (ACCENTS.enabled ?? []).includes(item.id));
+---
+
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a href="#home" class="brand" aria-label={`${SITE.title} · 回到首页`}>
+      <span class="brand-mark" aria-hidden="true">{SITE.logo}</span>
+      <span class="brand-name">{SITE.title}</span>
+    </a>
+
+    <nav class="nav-pill" aria-label="主导航">
+      {
+        items.map((item) => (
+          <a href={`#${item.id}`} class="nav-link" data-nav-link={item.id}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      {
+        accentOptions.length > 1 && (
+          <div class="accent-picker" data-accent-picker>
+            <button
+              type="button"
+              class="icon-btn accent-toggle"
+              data-accent-toggle
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="accent-menu"
+              aria-label="切换强调色"
+              title="切换强调色"
+            >
+              <Icon name="lucide:palette" size={18} />
+              <span class="accent-dot" aria-hidden="true" />
+            </button>
+            <div class="accent-menu" id="accent-menu" data-accent-menu hidden>
+              <p class="accent-menu-title">强调色</p>
+              <div class="accent-options" role="group" aria-label="选择强调色">
+                {accentOptions.map((accent) => (
+                  <button
+                    type="button"
+                    class="accent-option"
+                    data-accent-option={accent.id}
+                    aria-pressed="false"
+                    title={accent.name}
+                  >
+                    <span class="swatch" style={`--swatch:${accent.color}`} aria-hidden="true" />
+                    <span>{accent.name}</span>
+                    <Icon name="lucide:check" size={14} class="check" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )
+      }
+
+      <button
+        type="button"
+        class="icon-btn menu-toggle"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="打开菜单"
+      >
+        <span class="menu-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-panel" id="mobile-menu" data-mobile-menu hidden>
+    <nav class="container mobile-nav" aria-label="移动端导航">
+      {
+        items.map((item, index) => (
+          <a href={`#${item.id}`} class="mobile-link" data-nav-link={item.id}>
+            <span class="mobile-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span>{item.label}</span>
+            <Icon name="lucide:arrow-right" size={16} />
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    height: var(--header-h);
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.35s,
+      border-color 0.35s;
+  }
+
+  .site-header.is-scrolled,
+  .site-header.menu-open {
+    background: rgb(7 10 11 / 0.74);
+    border-bottom-color: var(--border);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 100%;
+  }
+
+  /* 品牌 */
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent-strong);
+    background: linear-gradient(135deg, rgb(var(--accent-rgb) / 0.24), rgb(var(--accent-rgb) / 0.06));
+    border: 1px solid rgb(var(--accent-rgb) / 0.36);
+    border-radius: 11px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+    transition:
+      transform 0.3s var(--ease),
+      box-shadow 0.3s;
+  }
+
+  .brand:hover .brand-mark {
+    transform: rotate(-6deg) scale(1.04);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      0 0 24px -6px rgb(var(--accent-rgb) / 0.65);
+  }
+
+  .brand-name {
+    white-space: nowrap;
+  }
+
+  /* 桌面端胶囊导航 */
+  .nav-pill {
+    display: none;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    background: rgb(255 255 255 / 0.035);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-link {
+    padding: 7px 15px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    border-radius: 999px;
+    transition:
+      color 0.25s,
+      background-color 0.25s,
+      box-shadow 0.25s;
+  }
+
+  .nav-link:hover {
+    color: var(--text);
+  }
+
+  .nav-link.is-active {
+    color: var(--text);
+    background: rgb(var(--accent-rgb) / 0.13);
+    box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / 0.26);
+  }
+
+  /* 右侧按钮 */
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+
+  .icon-btn {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    color: var(--text-secondary);
+    background: rgb(255 255 255 / 0.035);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition:
+      color 0.25s,
+      border-color 0.25s,
+      background-color 0.25s;
+  }
+
+  .icon-btn:hover {
+    color: var(--text);
+    background: rgb(var(--accent-rgb) / 0.08);
+    border-color: rgb(var(--accent-rgb) / 0.45);
+  }
+
+  .accent-dot {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 2px rgb(8 12 13 / 0.95),
+      0 0 10px var(--accent);
+    transition: background-color 0.3s;
+  }
+
+  /* 强调色面板 */
+  .accent-picker {
+    position: relative;
+  }
+
+  .accent-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 120;
+    width: 212px;
+    padding: 12px;
+    background: rgb(12 17 19 / 0.97);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.85);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    animation: menu-in 0.18s var(--ease) both;
+  }
+
+  .accent-menu[hidden] {
+    display: none;
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .accent-menu-title {
+    padding: 2px 6px 8px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+  }
+
+  .accent-options {
+    display: grid;
+    gap: 2px;
+  }
+
+  .accent-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    text-align: left;
+    border-radius: 10px;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  .accent-option:hover {
+    color: var(--text);
+    background: rgb(255 255 255 / 0.05);
+  }
+
+  .swatch {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    background: var(--swatch);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 3px rgb(255 255 255 / 0.06),
+      0 0 14px -2px var(--swatch);
+  }
+
+  .accent-option :global(.check) {
+    margin-left: auto;
+    color: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .accent-option[aria-pressed='true'] {
+    color: var(--text);
+    background: rgb(var(--accent-rgb) / 0.1);
+  }
+
+  .accent-option[aria-pressed='true'] :global(.check) {
+    opacity: 1;
+  }
+
+  /* 汉堡按钮 */
+  .menu-bars {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 14px;
+  }
+
+  .menu-bars span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.6px;
+    background: currentColor;
+    border-radius: 2px;
+    transition:
+      transform 0.3s var(--ease),
+      top 0.3s var(--ease);
+  }
+
+  .menu-bars span:nth-child(1) {
+    top: 2px;
+  }
+
+  .menu-bars span:nth-child(2) {
+    top: 10px;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-bars span:nth-child(1) {
+    top: 6px;
+    transform: rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-bars span:nth-child(2) {
+    top: 6px;
+    transform: rotate(-45deg);
+  }
+
+  /* 移动端下拉菜单 */
+  .mobile-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100svh - var(--header-h));
+    overflow-y: auto;
+    background: #080c0d;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.85);
+    animation: panel-in 0.28s var(--ease) both;
+  }
+
+  .mobile-panel[hidden] {
+    display: none;
+  }
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    padding-block: 10px 18px;
+  }
+
+  .mobile-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 6px;
+    font-size: 1.02rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+
+  .mobile-link:last-child {
+    border-bottom: none;
+  }
+
+  .mobile-num {
+    width: 22px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .mobile-link :global(.icon) {
+    margin-left: auto;
+    opacity: 0.4;
+  }
+
+  .mobile-link.is-active {
+    color: var(--accent-strong);
+  }
+
+  .mobile-link.is-active :global(.icon) {
+    color: var(--accent);
+    opacity: 1;
+  }
+
+  @media (min-width: 960px) {
+    .nav-pill {
+      display: flex;
+    }
+
+    .menu-toggle,
+    .mobile-panel {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .brand-name {
+      display: none;
+    }
+  }
+</style>

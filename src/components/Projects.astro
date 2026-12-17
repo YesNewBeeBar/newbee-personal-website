@@ -1,0 +1,411 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHeading from './SectionHeading.astro';
+import Icon from './Icon.astro';
+import { withBase } from '../utils/url';
+
+// 按 order 数字从小到大排序(数字越小越靠前),相同时按标题排
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, 'zh-CN'),
+);
+---
+
+{
+  projects.length > 0 && (
+    <section id="projects" class="section">
+      <div class="container">
+        <SectionHeading
+          index="02"
+          kicker="PROJECTS"
+          title="项目与作品"
+          subtitle="一些我做过或正在折腾的东西,每一个都对应一个 Markdown 文件。"
+        />
+
+        <div class="project-grid">
+          {projects.map((project, index) => {
+            const { title, summary, tags, link, repo, cover } = project.data;
+            const href = link || repo || '';
+            const coverSrc = cover ? withBase(cover) : '';
+            const initial = Array.from(title.trim())[0] ?? '项';
+            const delay = (index % 3) * 80;
+
+            return (
+              <article
+                class="project-card"
+                data-reveal
+                data-spotlight
+                style={`--reveal-delay:${delay}ms`}
+              >
+                {coverSrc ? (
+                  <div class="project-cover has-image">
+                    <img
+                      src={coverSrc}
+                      alt=""
+                      width="640"
+                      height="360"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                ) : (
+                  <div class="project-cover is-fallback" aria-hidden="true">
+                    <span class="cover-dots">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <span class="cover-initial">{initial}</span>
+                    <span class="cover-code">~/projects/{project.id}</span>
+                  </div>
+                )}
+
+                <div class="project-body">
+                  <div class="project-head">
+                    <h3 class="project-title">
+                      {href ? (
+                        <a href={href} target="_blank" rel="noopener noreferrer">
+                          {title}
+                        </a>
+                      ) : (
+                        title
+                      )}
+                    </h3>
+                    {href && (
+                      <span class="project-arrow" aria-hidden="true">
+                        <Icon name="lucide:arrow-up-right" size={18} />
+                      </span>
+                    )}
+                  </div>
+
+                  {summary && <p class="project-summary">{summary}</p>}
+
+                  {tags.length > 0 && (
+                    <ul class="project-tags" aria-label="技术栈">
+                      {tags.map((tag) => (
+                        <li class="tag">{tag}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {(link || repo) && (
+                    <div class="project-links">
+                      {link && (
+                        <a
+                          href={link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="project-link"
+                        >
+                          <Icon name="lucide:external-link" size={14} /> 在线预览
+                        </a>
+                      )}
+                      {repo && (
+                        <a
+                          href={repo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="project-link"
+                        >
+                          <Icon name="simple-icons:github" size={14} /> 源码
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+    gap: 22px;
+  }
+
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.018));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition:
+      transform 0.4s var(--ease),
+      border-color 0.35s,
+      box-shadow 0.4s var(--ease);
+  }
+
+  /* 跟随鼠标的高光层(高光位置由 main.ts 写入 --mx / --my) */
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 0%),
+      rgb(var(--accent-rgb) / 0.15),
+      transparent 62%
+    );
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .project-card:hover {
+    border-color: rgb(var(--accent-rgb) / 0.42);
+    box-shadow:
+      0 26px 50px -28px rgb(0 0 0 / 0.85),
+      0 0 40px -18px rgb(var(--accent-rgb) / 0.45);
+    transform: translateY(-5px);
+  }
+
+  .project-card:hover::before {
+    opacity: 1;
+  }
+
+  /* 封面区:有图片用图片,没有图片用自动生成的渐变封面 */
+  .project-cover {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .project-cover.is-fallback {
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(120% 140% at 12% 0%, rgb(var(--accent-rgb) / 0.24), transparent 55%),
+      linear-gradient(140deg, #0d1719 0%, #0a1214 55%, #0e191b 100%);
+  }
+
+  .project-cover.is-fallback::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 80%);
+    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 80%);
+  }
+
+  .project-cover.is-fallback::after {
+    content: '';
+    position: absolute;
+    right: -14%;
+    bottom: -30%;
+    width: 58%;
+    aspect-ratio: 1;
+    border: 1px dashed rgb(var(--accent-rgb) / 0.28);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 34px rgb(var(--accent-rgb) / 0.045),
+      0 0 0 70px rgb(var(--accent-rgb) / 0.03);
+  }
+
+  .cover-dots {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    z-index: 1;
+    display: flex;
+    gap: 6px;
+  }
+
+  .cover-dots i {
+    width: 8px;
+    height: 8px;
+    background: rgb(255 255 255 / 0.18);
+    border-radius: 50%;
+  }
+
+  .cover-dots i:first-child {
+    background: rgb(var(--accent-rgb) / 0.78);
+  }
+
+  .cover-initial {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(3rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+    color: rgb(var(--accent-strong) / 0.9);
+    text-shadow: 0 10px 40px rgb(var(--accent-rgb) / 0.35);
+    transform: translateY(2px);
+    transition: transform 0.5s var(--ease);
+  }
+
+  .project-card:hover .cover-initial {
+    transform: translateY(-2px) scale(1.04);
+  }
+
+  .cover-code {
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    z-index: 1;
+    max-width: calc(100% - 32px);
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+    color: rgb(255 255 255 / 0.36);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .project-cover.has-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.65s var(--ease);
+  }
+
+  .project-card:hover .project-cover.has-image img {
+    transform: scale(1.05);
+  }
+
+  /* 文字区域 */
+  .project-body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px 22px 20px;
+  }
+
+  .project-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .project-title {
+    font-size: 1.12rem;
+    font-weight: 650;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+
+  .project-title a {
+    transition: color 0.25s;
+  }
+
+  /* 让标题链接的点击区域铺满整张卡片,点卡片任意位置都能打开项目 */
+  .project-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: 20px;
+  }
+
+  .project-card:hover .project-title a {
+    color: var(--accent-strong);
+  }
+
+  .project-arrow {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    color: var(--text-secondary);
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition:
+      color 0.25s,
+      border-color 0.25s,
+      background-color 0.25s,
+      transform 0.35s var(--ease);
+  }
+
+  .project-card:hover .project-arrow {
+    color: var(--accent-contrast);
+    background: var(--accent);
+    border-color: transparent;
+    transform: translate(2px, -2px);
+  }
+
+  .project-summary {
+    flex: 1;
+    font-size: 0.925rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    padding: 4px 9px;
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    color: var(--text-secondary);
+    background: rgb(255 255 255 / 0.04);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    transition: border-color 0.25s;
+  }
+
+  .project-card:hover .tag {
+    border-color: rgb(var(--accent-rgb) / 0.22);
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 14px;
+    margin-top: 2px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .project-link {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    transition:
+      color 0.25s,
+      border-color 0.25s,
+      background-color 0.25s;
+  }
+
+  .project-link:hover {
+    color: var(--accent-strong);
+    background: rgb(var(--accent-rgb) / 0.08);
+    border-color: rgb(var(--accent-rgb) / 0.45);
+  }
+</style>

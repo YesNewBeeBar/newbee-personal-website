@@ -1,0 +1,20 @@
+---
+interface Props {
+  index: string;
+  kicker: string;
+  title: string;
+  subtitle?: string;
+}
+
+const { index, kicker, title, subtitle } = Astro.props;
+---
+
+<header class="sec-head" data-reveal>
+  <p class="sec-kicker">
+    <span class="num">{index}</span>
+    <span class="rule" aria-hidden="true"></span>
+    <span>{kicker}</span>
+  </p>
+  <h2 class="sec-title">{title}</h2>
+  {subtitle && <p class="sec-sub">{subtitle}</p>}
+</header>

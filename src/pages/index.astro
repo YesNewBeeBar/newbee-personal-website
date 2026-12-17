@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Projects from '../components/Projects.astro';
+import Friends from '../components/Friends.astro';
+import Guestbook from '../components/Guestbook.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+
+const projectCount = (await getCollection('projects')).length;
+const friendCount = (await getCollection('friends')).filter((item) => item.data.url && item.data.name).length;
+
+// 导航根据板块是否显示自动生成:某个板块没有内容而隐藏时,对应的导航项也会自动消失
+const navItems = [
+  { id: 'home', label: '首页' },
+  { id: 'about', label: '关于我' },
+  ...(projectCount > 0 ? [{ id: 'projects', label: '项目' }] : []),
+  ...(friendCount > 0 ? [{ id: 'friends', label: '友链' }] : []),
+  { id: 'guestbook', label: '留言板' },
+  { id: 'contact', label: '联系我' },
+];
+---
+
+<BaseLayout>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="backdrop" aria-hidden="true"></div>
+  <Header items={navItems} />
+  <main id="main">
+    <Hero />
+    <About />
+    <Projects />
+    <Friends />
+    <Guestbook />
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>
