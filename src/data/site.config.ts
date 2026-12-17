@@ -33,10 +33,10 @@ export const GUESTBOOK = {
  * 四项都填好之前,留言板显示上面那句占位文案。
  */
 export const GISCUS = {
-  repo: '', // 例如 'YesNewBeeBar/newbee-personal-website'
-  repoId: '', // 例如 'R_kgDOxxxxxxx'
-  category: '', // 例如 'Announcements'
-  categoryId: '', // 例如 'DIC_kwDOxxxxxxx'
+  repo: 'YesNewBeeBar/newbee-personal-website',
+  repoId: 'R_kgDOWWtPTg',
+  category: 'Announcements',
+  categoryId: 'DIC_kwDOWWtPTs4DNrmB',
 };
 
 // ───────────────────────── 访问统计(可选,默认关闭) ─────────────────────────
