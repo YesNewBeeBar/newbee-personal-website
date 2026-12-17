@@ -1,51 +1,55 @@
 ---
 # ════════════════════════════════════════════════════════════════════
-#  站点信息与首页名片 —— 把下面的示例内容换成你自己的真实信息
+#  站点信息与首页名片 —— NewBee 的个人资料
 #
 #  · 所有文字都用英文单引号 '...' 包住;文字里需要引号时请用中文引号「」或 “”
 #  · 行首的 # 是注释;以 - 开头的是列表项,短横线和缩进不要丢
-#  · 写完保存(或提交到 GitHub),页面会自动更新
+#  · 图片字段(这里的 avatar、项目里的 cover、友链里的 avatar)支持两种写法:
+#      本地图片:图片放进 public/ 文件夹后写 '/文件名',例如 '/avatar.jpg'
+#      网络图片:直接写完整链接,例如 'https://example.com/avatar.png'
+#    网络图片加载失败时会自动退回默认占位图(字母头像 / 图标封面 / 首字头像)。
 # ════════════════════════════════════════════════════════════════════
 
 # ── 基本信息 ────────────────────────────────────────────────────────
-name: '你的名字'
-logo: '名'                    # 导航栏左上角的方形标记,建议 1 个字或 1 个字母
-tagline: '全栈开发 · 专注 Web 性能与开发者工具'
-description: '你的名字的个人主页,包含项目、经历与联系方式。'
+name: 'NewBee'
+logo: '蜂'                    # 导航栏左上角的方形标记,建议 1 个字或 1 个字母
+tagline: '《石头工艺》&《磐石之旅》原作 · 星屹工作室(CTN STUDIO)'
+description: 'NewBee 的个人主页 —— 《石头工艺》与《磐石之旅》原作,星屹工作室(CTN STUDIO)成员,专注 Minecraft 基岩版附加包与开源工具。'
 since: 2026                   # 建站年份,用于页脚版权
-avatar: ''                    # 头像:图片放进 public/ 文件夹后写 '/avatar.jpg';留空 '' 显示默认字母头像
+avatar: '/avatar.jpg'         # 本地图片:把头像放进 public/ 后写 '/文件名';也可以直接写网络图片链接
 
 # ── 首页名片 ────────────────────────────────────────────────────────
 greeting: '你好,我是'
-status: '目前开放远程合作'      # 名字上方的状态文字;留空 '' 不显示
-intro: '3 年前端与 Node.js 开发经验,目前在杭州一家 SaaS 公司负责编辑器与数据看板。关注性能、开发体验和可长期维护的工程结构。'
+status: '《磐石之旅》1.3.2 已发布'      # 名字上方的状态文字;留空 '' 不显示
+intro: '星屹工作室(CTN STUDIO)成员,《石头工艺》与《磐石之旅》原作。2022 年起做 Minecraft 基岩版附加包,负责玩法策划与程序实现;也写 Python / Kotlin 小工具。'
 highlights:
-  - icon: 'map-pin'
-    text: '中国 · 杭州'
-  - icon: 'briefcase'
-    text: '前端工程师'
+  - icon: 'gamepad-2'
+    text: 'Minecraft 基岩版附加包'
+  - icon: 'users'
+    text: '星屹工作室 CTN STUDIO'
   - icon: 'clock'
     text: 'UTC+8'
 
 # 图标名用单色线性图标(lucide),常用可选:
 #   map-pin / briefcase / clock / globe / code / terminal / layers / mail / link / send / rss / github
+#   gamepad-2 / users / message-square / heart / moon / mic / book-open / package / pickaxe
 # 也支持品牌图标:simple-icons:bilibili / simple-icons:zhihu / simple-icons:wechat / simple-icons:juejin / simple-icons:qq
 
 # ── 数据概览(显示在首页下方,等宽数字;不想要就写 stats: [])──────────
-# value 是数字,label 是说明,suffix 是紧跟数字的单位(可留空)
+# 数据来源:苦力怕论坛《石头工艺&磐石之旅》主帖(截至 2026-12-17)
 stats:
-  - value: '3'
-    suffix: '年'
-    label: '开发经验'
-  - value: '12'
-    suffix: '个'
-    label: '上线项目'
-  - value: '2.4k'
+  - value: '108万'
+    suffix: '+'
+    label: '主帖浏览'
+  - value: '6.3万'
+    suffix: '+'
+    label: '论坛附件下载'
+  - value: '20,908'
     suffix: ''
-    label: 'GitHub Stars'
-  - value: '99.95'
-    suffix: '%'
-    label: '服务可用性'
+    label: '主帖回复'
+  - value: '4'
+    suffix: '种'
+    label: '附加包语言'
 
 # ── 首页按钮(第一个是主按钮;href 以 # 开头表示跳到本页板块)────────────
 ctas:
@@ -58,17 +62,23 @@ ctas:
 socials:
   - label: 'GitHub'
     icon: 'github'
-    href: 'https://github.com/yourname'
+    href: 'https://github.com/YesNewBeeBar'
+  - label: 'Bilibili'
+    icon: 'simple-icons:bilibili'
+    href: 'https://space.bilibili.com/1902303091'
+  - label: '苦力怕论坛'
+    icon: 'message-square'
+    href: 'https://klpbbs.com/space-uid-254543.html'
+  - label: '爱发电'
+    icon: 'heart'
+    href: 'https://ifdian.net/a/bakaBee'
   - label: '邮箱'
     icon: 'mail'
-    href: 'mailto:you@example.com'
-  - label: 'RSS'
-    icon: 'rss'
-    href: 'https://example.com/feed.xml'
+    href: 'mailto:ctn_captain@163.com'
 
 # ── 联系我板块 ──────────────────────────────────────────────────────
 contact:
   title: '有项目或合作意向?'
-  description: '发邮件说明背景、目标与时间安排,通常 1 个工作日内回复。'
-  email: 'you@example.com'     # 留空 '' 则不显示邮件按钮
+  description: '可以通过 B 站私信、苦力怕论坛或邮件联系我;Bug 与功能建议请优先在 GitHub Issues 反馈。'
+  email: 'ctn_captain@163.com'     # 留空 '' 则不显示邮件按钮
 ---

@@ -99,8 +99,10 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
 
       <div class="hero-visual" data-reveal style="--reveal-delay: 100ms">
         <div class="avatar-frame">
+          {/* 字母头像垫在底层:没有头像或网络图片加载失败(触发 onerror 移除图片)时都会显示它 */}
+          <span class="avatar-monogram" aria-hidden="true">{monogram}</span>
           {
-            avatar ? (
+            avatar && (
               <img
                 src={avatar}
                 alt={`${profile.name} 的头像`}
@@ -108,9 +110,8 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
                 height="600"
                 fetchpriority="high"
                 decoding="async"
+                onerror="this.remove()"
               />
-            ) : (
-              <span class="avatar-monogram" aria-hidden="true">{monogram}</span>
             )
           }
         </div>
@@ -249,6 +250,7 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
   }
 
   .avatar-frame {
+    position: relative;
     display: grid;
     place-items: center;
     width: 96px;
@@ -258,7 +260,11 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
     border-radius: var(--radius-xl);
   }
 
+  /* 支持仓库内本地图片或网络图片链接;加载成功后覆盖在字母头像上方 */
   .avatar-frame img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
     width: 100%;
     height: 100%;
     object-fit: cover;

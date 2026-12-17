@@ -26,14 +26,14 @@ export const GUESTBOOK = {
 
 /**
  * 接入 Giscus(完整步骤见 README「开启留言板」):
- *  1. 仓库设为 Public,并在 Settings → Features 勾选 Discussions。
+ *  1. 仓库 YesNewBeeBar/newbee-personal-website 已经是 Public;到 Settings → Features 勾选 Discussions。
  *  2. 在 Discussions 里新建一个 Announcements 类型的分类,例如 Announcements。
- *  3. 打开 https://giscus.app ,输入仓库名,选择该分类。
+ *  3. 打开 https://giscus.app ,输入 YesNewBeeBar/newbee-personal-website,选择该分类。
  *  4. 把页面生成的 data-repo / data-repo-id / data-category / data-category-id 四个值填到下面。
  * 四项都填好之前,留言板显示上面那句占位文案。
  */
 export const GISCUS = {
-  repo: '', // 例如 'yourname/yourname.github.io'
+  repo: '', // 例如 'YesNewBeeBar/newbee-personal-website'
   repoId: '', // 例如 'R_kgDOxxxxxxx'
   category: '', // 例如 'Announcements'
   categoryId: '', // 例如 'DIC_kwDOxxxxxxx'

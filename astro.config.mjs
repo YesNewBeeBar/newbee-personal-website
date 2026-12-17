@@ -1,14 +1,15 @@
 import { defineConfig } from 'astro/config';
 
-// ── 部署地址(首次部署时改这里,两步就够)──────────────────────────────
-// 情况 A:仓库名是「你的用户名.github.io」(推荐)
-//   site 填 'https://你的用户名.github.io',base 保持 '/'
-// 情况 B:仓库名是普通名字,比如 my-web
-//   site 填 'https://你的用户名.github.io',base 填 '/my-web'
+// ── 部署地址 ─────────────────────────────────────────────────────────
+// 仓库:https://github.com/YesNewBeeBar/newbee-personal-website
+// 这是普通项目仓库(不是「用户名.github.io」),所以:
+//   site = 'https://你的用户名.github.io'
+//   base = '/仓库名'  → 最终网址 https://yesnewbeebar.github.io/newbee-personal-website/
+// 以后改成「用户名.github.io」仓库时,把 base 改回 '/' 即可。
 // ──────────────────────────────────────────────────────────────────
 export default defineConfig({
-  site: 'https://yourname.github.io',
-  base: '/',
+  site: 'https://yesnewbeebar.github.io',
+  base: '/newbee-personal-website',
   // 本地开发时隐藏右下角的 Astro 调试工具条,预览更干净
   devToolbar: { enabled: false },
 });
