@@ -9,16 +9,16 @@ skills:
   - group: '附加包'
     items: ['基岩版行为包', '资源包', '脚本 API', '配方与战利品表', '多语言本地化']
   - group: '编程'
-    items: ['JavaScript', 'TypeScript', 'Python', 'Kotlin', 'Java']
+    items: ['json', 'JavaScript', 'TypeScript', 'Python']
   - group: '工具'
-    items: ['Git', 'GitHub Actions', 'Pillow', 'Jetpack Compose']
+    items: ['Git', 'GitHub Actions']
   - group: '创作'
     items: ['玩法策划', '系统设计', '像素美术']
 
 # 经历时间线(从新到旧;period 是时间,title 是标题,role 是身份,description 是一句话成果)
 # 不想要时间线就写 timeline: []
 timeline:
-  - period: '2022 — 至今'
+  - period: '2022.2.11 — 至今'
     title: '《石头工艺》&《磐石之旅》原作'
     role: '星屹工作室(CTN STUDIO)'
     description: '2022 年 2 月发布《石头工艺》首个版本,2024 年推出重制版并持续更新;目前主要负责《磐石之旅》基岩版开发,最新 1.3.2 适配基岩版 26.60+。'
@@ -26,6 +26,14 @@ timeline:
     title: '星屹工作室成员'
     role: 'CTN STUDIO'
     description: '2023 年 1 月加入星屹工作室,参与《磐石之旅》基岩版与 Java 版的玩法设计和程序开发。'
+  - period: '2026.7'
+    title: '圆梦暨大'
+    role: '被暨南大学录取'
+    description: '2026年高考，并被暨南大学珠海校区录取。'
+  - period: '2026.7.15'
+    title: '论坛版主'
+    role: '成为版主'
+    description: '成为苦力怕论坛的BE附加包板块版主'
   - period: '2026.08'
     title: 'Bee 的夜视行为包'
     role: '原创 · 脚本 API'
