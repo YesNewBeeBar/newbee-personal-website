@@ -445,9 +445,8 @@ const fallbackPercent = (value: number): string => ((value / fallbackTotal) * 10
   .stats-chart-host :global(.chart-line) {
     fill: none;
     stroke-width: 3;
-    stroke-linecap: butt;
-    stroke-linejoin: miter;
-    shape-rendering: crispEdges;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .stats-chart-host :global(.chart-line--views) {
@@ -456,10 +455,6 @@ const fallbackPercent = (value: number): string => ((value / fallbackTotal) * 10
 
   .stats-chart-host :global(.chart-line--downloads) {
     stroke: var(--mc-green);
-  }
-
-  .stats-chart-host :global(.chart-area) {
-    shape-rendering: crispEdges;
   }
 
   .stats-chart-host :global(.chart-area--views) {

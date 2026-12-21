@@ -1,7 +1,7 @@
 /* klpbbs-stats 实时数据:
  * 1) 页面加载时请求 /api/v1/threads,更新首页三个总和与项目卡片上的三个指标;
  * 2) 项目卡片里的「数据」窗口:打开时实时读取该帖最新数据与历史快照,
- *    并用原生 SVG 绘制阅读量折线图、下载量折线图与下载量饼图(像素阶梯风格)。
+ *    并用原生 SVG 绘制阅读量折线图、下载量折线图与下载量饼图。
  * 不依赖任何图表库;外部字符串一律用 textContent 写入。
  */
 
@@ -270,14 +270,13 @@ function renderLineChart(
     });
   }
 
-  // 阶梯折线:先水平再垂直,像素风
-  const stepCommands: string[] = [];
-  points.forEach((point, index) => {
+  // 折线:相邻数据点用直线段连接,点的高度对应 Y 轴数值
+  const lineCommands = points.map((point, index) => {
     const x = xOf(point.t).toFixed(1);
     const y = yOf(point.v).toFixed(1);
-    stepCommands.push(index === 0 ? `M ${x} ${y}` : `H ${x} V ${y}`);
+    return `${index === 0 ? 'M' : 'L'} ${x} ${y}`;
   });
-  const linePath = stepCommands.join(' ');
+  const linePath = lineCommands.join(' ');
 
   if (points.length >= 2) {
     const firstX = xOf(points[0].t).toFixed(1);
