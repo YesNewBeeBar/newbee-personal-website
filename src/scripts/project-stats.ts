@@ -1,17 +1,22 @@
-/* 项目卡片里的「数据」窗口:打开时实时读取 klpbbs-stats 公开只读 API,
- * 并用原生 SVG 绘制阅读量折线图、下载量折线图与下载量饼图(像素阶梯风格)。
+/* klpbbs-stats 实时数据:
+ * 1) 页面加载时请求 /api/v1/threads,更新首页三个总和与项目卡片上的三个指标;
+ * 2) 项目卡片里的「数据」窗口:打开时实时读取该帖最新数据与历史快照,
+ *    并用原生 SVG 绘制阅读量折线图、下载量折线图与下载量饼图(像素阶梯风格)。
  * 不依赖任何图表库;外部字符串一律用 textContent 写入。
  */
 
 import {
-  KLPBBS_FALLBACK_TID,
+  KLPBBS_API_BASE,
   KLPBBS_HISTORY_LIMIT,
+  getKlpbbsFallback,
+  klpbbsDetailUrl,
   klpbbsHistoryUrl,
   klpbbsThreadUrl,
   type KlpbbsAttachment,
   type KlpbbsHistoryResponse,
   type KlpbbsSnapshot,
   type KlpbbsThreadDetail,
+  type KlpbbsThreadListResponse,
 } from '../data/klpbbs';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -418,12 +423,92 @@ function renderPieChart(
   if (subEl) subEl.textContent = `合计 ${numberFormatter.format(total)} 次`;
 }
 
+/** 页面加载时用 /api/v1/threads 更新:首页总和 + 各项目卡片的三项实时指标 */
+function initLiveStats(): void {
+  const totalEls = Array.from(document.querySelectorAll<HTMLElement>('[data-live-total]'));
+  const metricEls = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-live-metric][data-live-tid]'),
+  );
+  if (totalEls.length === 0 && metricEls.length === 0) return;
+
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  fetch(`${KLPBBS_API_BASE}/api/v1/threads`, {
+    headers: { Accept: 'application/json' },
+    mode: 'cors',
+    credentials: 'omit',
+    cache: 'no-store',
+    signal: controller.signal,
+  })
+    .then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json() as Promise<KlpbbsThreadListResponse>;
+    })
+    .then((data) => {
+      const threads = Array.isArray(data.threads) ? data.threads : [];
+      if (threads.length === 0) return;
+
+      const snapshotById = new Map<number, KlpbbsSnapshot>();
+      for (const item of threads) {
+        const id = item.thread?.id;
+        if (typeof id === 'number' && item.latest_snapshot) snapshotById.set(id, item.latest_snapshot);
+      }
+
+      // 项目卡片:按各自帖子 ID 更新 帖子浏览 / 帖子回复 / 附件下载
+      for (const el of metricEls) {
+        const tid = Number(el.dataset.liveTid || '0');
+        const field = el.dataset.liveMetric || '';
+        const snapshot = snapshotById.get(tid);
+        if (!snapshot) continue;
+        const value =
+          field === 'views'
+            ? snapshot.views
+            : field === 'replies'
+              ? snapshot.replies
+              : field === 'downloads'
+                ? snapshot.downloads_total
+                : null;
+        if (typeof value === 'number' && Number.isFinite(value)) {
+          el.textContent = numberFormatter.format(value);
+        }
+      }
+
+      // 首页数据概览:接口里所有帖子的总和
+      if (totalEls.length > 0) {
+        const totals = { views: 0, replies: 0, downloads: 0 };
+        const counts = { views: 0, replies: 0, downloads: 0 };
+        for (const snapshot of snapshotById.values()) {
+          if (typeof snapshot.views === 'number' && Number.isFinite(snapshot.views)) {
+            totals.views += snapshot.views;
+            counts.views += 1;
+          }
+          if (typeof snapshot.replies === 'number' && Number.isFinite(snapshot.replies)) {
+            totals.replies += snapshot.replies;
+            counts.replies += 1;
+          }
+          if (typeof snapshot.downloads_total === 'number' && Number.isFinite(snapshot.downloads_total)) {
+            totals.downloads += snapshot.downloads_total;
+            counts.downloads += 1;
+          }
+        }
+        for (const el of totalEls) {
+          const field = el.dataset.liveTotal || '';
+          if (field === 'views' && counts.views > 0) el.textContent = numberFormatter.format(totals.views);
+          if (field === 'replies' && counts.replies > 0) el.textContent = numberFormatter.format(totals.replies);
+          if (field === 'downloads' && counts.downloads > 0) el.textContent = numberFormatter.format(totals.downloads);
+        }
+      }
+    })
+    .catch(() => {
+      /* 接口不可达:保留服务端渲染的兜底缓存值,不打断页面 */
+    })
+    .finally(() => window.clearTimeout(timeoutId));
+}
+
 function initProjectStats(): void {
   const dialog = document.querySelector<HTMLDialogElement>('[data-stats-dialog]');
   if (!dialog) return;
-
-  const apiBase = (dialog.dataset.statsApi || '').replace(/\/+$/, '');
-  const fallbackTid = Number(dialog.dataset.statsDefaultTid || '0');
 
   const titleEl = dialog.querySelector<HTMLElement>('[data-stats-title]');
   const statusEl = dialog.querySelector<HTMLElement>('[data-stats-status]');
@@ -442,6 +527,7 @@ function initProjectStats(): void {
   };
 
   let currentTid = 0;
+  let shownTid = 0;
   let requestSeq = 0;
   let lastLoadedTid = 0;
   let lastLoadedAt = 0;
@@ -464,20 +550,26 @@ function initProjectStats(): void {
     statusEl.classList.toggle('is-error', isError);
   };
 
-  const resetForUnknownThread = (): void => {
-    setField('views', '—');
-    setField('replies', '—');
-    setField('downloads', '—');
+  /** 切换帖子时:先把窗口重置为该帖的缓存值(没有缓存就显示占位),再等实时数据覆盖 */
+  const resetToFallback = (tid: number): void => {
+    const fallback = getKlpbbsFallback(tid);
+    setField('views', fallback ? numberFormatter.format(fallback.views) : '—');
+    setField('replies', fallback ? numberFormatter.format(fallback.replies) : '—');
+    setField('downloads', fallback ? numberFormatter.format(fallback.downloads) : '—');
     setDelta('views', undefined);
     setDelta('replies', undefined);
     setDelta('downloads', undefined);
-    legendHost?.replaceChildren();
+    if (fallback) {
+      renderPieChart(chartHosts.pie, legendHost, fallback.attachments, subEls.pie);
+    } else {
+      legendHost?.replaceChildren();
+      chartHosts.pie?.replaceChildren(hintEl('正在读取实时数据…'));
+      if (subEls.pie) subEls.pie.textContent = '最新附件占比';
+    }
     chartHosts.views?.replaceChildren(hintEl('正在读取实时数据…'));
     chartHosts.downloads?.replaceChildren(hintEl('正在读取实时数据…'));
-    chartHosts.pie?.replaceChildren(hintEl('正在读取实时数据…'));
     if (subEls.views) subEls.views.textContent = '累计趋势 · 加载中';
     if (subEls.downloads) subEls.downloads.textContent = '累计趋势 · 加载中';
-    if (subEls.pie) subEls.pie.textContent = '最新附件占比';
   };
 
   const fetchJson = async <T,>(url: string, signal: AbortSignal): Promise<T> => {
@@ -494,8 +586,8 @@ function initProjectStats(): void {
 
   const load = async (tid: number): Promise<void> => {
     const seq = (requestSeq += 1);
-    if (!apiBase || !Number.isFinite(tid) || tid <= 0) {
-      setStatus('缺少数据接口配置', true);
+    if (!Number.isFinite(tid) || tid <= 0) {
+      setStatus('缺少帖子 ID', true);
       return;
     }
 
@@ -505,7 +597,7 @@ function initProjectStats(): void {
 
     try {
       const [detailResult, historyResult] = await Promise.allSettled([
-        fetchJson<KlpbbsThreadDetail>(`${apiBase}/api/v1/threads/${tid}`, controller.signal),
+        fetchJson<KlpbbsThreadDetail>(klpbbsDetailUrl(tid), controller.signal),
         fetchJson<KlpbbsHistoryResponse>(klpbbsHistoryUrl(tid, KLPBBS_HISTORY_LIMIT), controller.signal),
       ]);
       if (seq !== requestSeq || currentTid !== tid) return;
@@ -570,12 +662,15 @@ function initProjectStats(): void {
 
     if (titleEl) titleEl.textContent = `${title} · 数据`;
     if (threadLink && Number.isFinite(tid) && tid > 0) threadLink.href = klpbbsThreadUrl(tid);
-    if (tid !== fallbackTid) resetForUnknownThread();
-
     if (!dialog.open) dialog.showModal();
     document.documentElement.classList.add('stats-dialog-open');
 
-    if (tid === lastLoadedTid && Date.now() - lastLoadedAt < RELOAD_THROTTLE_MS) return;
+    // 同一帖子 30 秒内刚加载成功过,且窗口里显示的还是它:不重置、不重复请求
+    const canReuse = tid === lastLoadedTid && tid === shownTid && Date.now() - lastLoadedAt < RELOAD_THROTTLE_MS;
+    if (canReuse) return;
+
+    resetToFallback(tid);
+    shownTid = tid;
     void load(tid);
   };
 
@@ -598,4 +693,5 @@ function initProjectStats(): void {
   });
 }
 
+initLiveStats();
 initProjectStats();

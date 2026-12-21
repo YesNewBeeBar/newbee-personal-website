@@ -3,11 +3,13 @@ import { getCollection } from 'astro:content';
 import SectionHeading from './SectionHeading.astro';
 import Icon from './Icon.astro';
 import { withBase } from '../utils/url';
+import { getKlpbbsFallback } from '../data/klpbbs';
 
 // 按 order 从小到大排序(数字越小越靠前),相同时按标题排
 const projects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, 'zh-CN'),
 );
+const numberFormat = new Intl.NumberFormat('zh-CN');
 ---
 
 {
@@ -26,6 +28,15 @@ const projects = (await getCollection('projects')).sort(
               /^(https?:)?\/\//i.test(icon) || icon.startsWith('/') || /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(icon);
             const iconSrc = iconIsImage ? withBase(icon) : '';
             const delay = (index % 3) * 60;
+            // 填了苦力怕论坛帖子 ID 的项目:指标统一为 帖子浏览 / 帖子回复 / 附件下载,由脚本实时更新
+            const liveFallback = klpbbsThreadId ? getKlpbbsFallback(klpbbsThreadId) : undefined;
+            const liveMetrics = klpbbsThreadId
+              ? [
+                  { field: 'views', label: '帖子浏览', value: liveFallback ? numberFormat.format(liveFallback.views) : '—' },
+                  { field: 'replies', label: '帖子回复', value: liveFallback ? numberFormat.format(liveFallback.replies) : '—' },
+                  { field: 'downloads', label: '附件下载', value: liveFallback ? numberFormat.format(liveFallback.downloads) : '—' },
+                ]
+              : [];
 
             return (
               <article
@@ -89,15 +100,32 @@ const projects = (await getCollection('projects')).sort(
 
                   {summary && <p class="project-summary">{summary}</p>}
 
-                  {metrics.length > 0 && (
-                    <ul class="project-metrics" aria-label="关键数据">
-                      {metrics.map((metric) => (
+                  {klpbbsThreadId ? (
+                    <ul class="project-metrics project-metrics--live" aria-label="帖子实时数据">
+                      {liveMetrics.map((metric) => (
                         <li>
-                          <span class="metric-value num">{metric.value}</span>
+                          <span
+                            class="metric-value num"
+                            data-live-metric={metric.field}
+                            data-live-tid={klpbbsThreadId}
+                          >
+                            {metric.value}
+                          </span>
                           <span class="metric-label">{metric.label}</span>
                         </li>
                       ))}
                     </ul>
+                  ) : (
+                    metrics.length > 0 && (
+                      <ul class="project-metrics" aria-label="关键数据">
+                        {metrics.map((metric) => (
+                          <li>
+                            <span class="metric-value num">{metric.value}</span>
+                            <span class="metric-label">{metric.label}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )
                   )}
 
                   {tags.length > 0 && <p class="project-tags num">{tags.join(' / ')}</p>}
@@ -355,6 +383,17 @@ const projects = (await getCollection('projects')).sort(
     box-shadow:
       inset 2px 2px 0 rgb(0 0 0 / 0.55),
       inset -2px -2px 0 rgb(255 255 255 / 0.07);
+  }
+
+  /* 实时指标(帖子浏览 / 帖子回复 / 附件下载):三格等宽,长数字自动用小一号字体 */
+  .project-metrics--live li {
+    flex: 1 1 0;
+    padding: var(--space-2) 6px;
+  }
+
+  .project-metrics--live .metric-value {
+    font-size: 0.9375rem;
+    letter-spacing: -0.01em;
   }
 
   .metric-value {

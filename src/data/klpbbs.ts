@@ -10,8 +10,12 @@ export const KLPBBS_API_BASE = 'https://8.166.119.70';
 /** 折线图最多取最近多少条快照(接口上限 5000) */
 export const KLPBBS_HISTORY_LIMIT = 2000;
 
-/** 内置了兜底数据的帖子 ID(目前只有石头工艺 & 磐石之旅) */
-export const KLPBBS_FALLBACK_TID = 28013;
+/** 已收录的帖子 ID(与采集服务里的帖子一一对应) */
+export const KLPBBS_THREADS = {
+  stoneAdventure: 28013,
+  hitFeedback: 162265,
+  nightVision: 172833,
+} as const;
 
 export interface KlpbbsAttachment {
   aid?: number;
@@ -51,22 +55,73 @@ export interface KlpbbsHistoryResponse {
   snapshots?: KlpbbsSnapshot[];
 }
 
+export interface KlpbbsThreadListResponse {
+  threads?: Array<{
+    thread?: { id?: number; title?: string; status?: string };
+    latest_snapshot?: KlpbbsSnapshot | null;
+  }>;
+}
+
+export interface KlpbbsThreadFallback {
+  tid: number;
+  name: string;
+  views: number;
+  replies: number;
+  downloads: number;
+  attachments: Array<{ filename: string; downloads: number }>;
+}
+
 /**
- * 静态兜底数据:API 暂时不可达、或首次加载还没返回时先显示这一份。
- * 数值取自 2026-12-21 的最新快照,只作占位,打开窗口后会用实时数据覆盖。
+ * 静态兜底数据:API 暂时不可达、或首屏还没请求完时先显示这一份。
+ * 数值取自 2026-12-21 22:32(北京时间)的最新快照,只作占位,
+ * 页面加载后会被 /api/v1/threads 的实时数据覆盖。
  */
-export const KLPBBS_FALLBACK = {
-  capturedAt: '2026-12-21T12:20:03Z',
-  views: 1085772,
-  replies: 20908,
-  downloadsTotal: 63496,
-  increment: { views: 37, replies: 0, downloads: 2 },
-  attachments: [
-    { filename: 'StoneAdventure-BE1.3.2(26.60+).mcaddon', downloads: 25936 },
-    { filename: 'CTN-A&S兼容包_0.1.8.mcpack', downloads: 397 },
-    { filename: '石头工艺v1.5.0(1.26.20+).mcaddon', downloads: 37163 },
-  ],
-};
+export const KLPBBS_THREAD_FALLBACKS: KlpbbsThreadFallback[] = [
+  {
+    tid: KLPBBS_THREADS.stoneAdventure,
+    name: '石头工艺 & 磐石之旅',
+    views: 1085879,
+    replies: 20908,
+    downloads: 63502,
+    attachments: [
+      { filename: 'StoneAdventure-BE1.3.2(26.60+).mcaddon', downloads: 25938 },
+      { filename: 'CTN-A&S兼容包_0.1.8.mcpack', downloads: 398 },
+      { filename: '石头工艺v1.5.0(1.26.20+).mcaddon', downloads: 37166 },
+    ],
+  },
+  {
+    tid: KLPBBS_THREADS.hitFeedback,
+    name: '命中反馈',
+    views: 12149,
+    replies: 14,
+    downloads: 3099,
+    attachments: [{ filename: 'Bee的命中反馈v0.2.0(1.21.90+).mcaddon', downloads: 3099 }],
+  },
+  {
+    tid: KLPBBS_THREADS.nightVision,
+    name: '夜视行为包',
+    views: 10382,
+    replies: 6,
+    downloads: 6689,
+    attachments: [{ filename: 'Bee的夜视v1.0.3(1.26.30+).mcaddon', downloads: 6689 }],
+  },
+];
+
+export function getKlpbbsFallback(tid: number): KlpbbsThreadFallback | undefined {
+  return KLPBBS_THREAD_FALLBACKS.find((item) => item.tid === tid);
+}
+
+/** 所有已收录帖子的兜底数值总和(首页数据概览用) */
+export function getKlpbbsFallbackTotals(): { views: number; replies: number; downloads: number } {
+  return KLPBBS_THREAD_FALLBACKS.reduce(
+    (totals, item) => ({
+      views: totals.views + item.views,
+      replies: totals.replies + item.replies,
+      downloads: totals.downloads + item.downloads,
+    }),
+    { views: 0, replies: 0, downloads: 0 },
+  );
+}
 
 export function klpbbsThreadUrl(tid: number): string {
   return `https://klpbbs.com/thread-${tid}-1-1.html`;

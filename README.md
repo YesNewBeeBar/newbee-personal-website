@@ -22,7 +22,7 @@ Minecraft 基岩版附加包开发者,也写 Python / Kotlin 工具。
 
 一个 **Minecraft 低像素风格**的单页站点:深板岩像素底纹、石头斜面面板、附魔紫边框的物品提示框卡片、物品栏凹槽与经验绿数字,搭配 Monocraft + 缝合像素字体。用 Astro 静态构建,页面内容全部由 Markdown 驱动,推送到 `main` 后由 GitHub Actions 自动部署到 GitHub Pages。图标与字体都打包进站点,不依赖外部资源 CDN。
 
-- **主帖数据**(苦力怕论坛《石头工艺&磐石之旅》,大致数字):浏览 100 万+ · 回复 2 万+ · 附件下载 6 万+ · 4 种语言版本
+- **实时数据**:首页数据概览(全部帖子浏览 / 回复 / 下载)实时统计 klpbbs-stats 中已收录的全部苦力怕论坛帖子;三个 Minecraft 项目卡片各自显示对应帖子的帖子浏览 / 帖子回复 / 附件下载,点击卡片底部的「数据」可查看折线图与饼图(API 不可达时回退到内置缓存值)
 
 ## 页面内容
 
@@ -30,7 +30,7 @@ Minecraft 基岩版附加包开发者,也写 Python / Kotlin 工具。
 | --- | --- |
 | 首页 | 个人名片、简介、社交链接与数据概览 |
 | 关于我 | 个人介绍、技能分组、经历时间线 |
-| 项目 | 6 个项目卡片,带封面、技术栈、关键数据与外部链接 |
+| 项目 | 7 个项目卡片,带封面、技术栈、关键数据与外部链接(其中 3 个 Minecraft 附加包接入实时论坛数据) |
 | 友链 | 隐藏之年²、星屹工作室、中式甲兵 |
 | 留言板 | 基于 Giscus(GitHub Discussions) |
 | 联系我 | 邮箱与社交链接 |
@@ -41,6 +41,7 @@ Minecraft 基岩版附加包开发者,也写 Python / Kotlin 工具。
 | --- | --- | --- |
 | **石头工艺 & 磐石之旅** | Minecraft 基岩版冒险附加包:五级压缩石头、二十余种镶髓石珠、磐石大典、石心 / 石盾、七兆封印、石潮事件与多个 BOSS;网易版《石头工艺》已获正版授权上线。主页卡片内点「数据」可看实时阅读量 / 下载量图表 | [发布帖](https://klpbbs.com/thread-28013-1-1.html) · [仓库](https://github.com/CTNStudio/StoneAdventure) |
 | **石头工艺 Java 版** | Java 版重制,新增进度、石盾与散射 / 穿透附魔;支持 NeoForge / Forge / Fabric | [发布帖](https://klpbbs.com/thread-164580-1-1.html) · [仓库](https://github.com/CTNStudio/StoneCraft-JE) |
+| **命中反馈** | 给基岩版加上射击游戏式命中反馈:命中 / 击杀音效、击杀提示与白色 / 红色动态叉号,支持准星 / 生物前方显示与自定义音效 | [发布帖](https://klpbbs.com/thread-162265-1-1.html) |
 | **Bee 的夜视行为包** | 用脚本 API 实现,无需作弊、不影响成就的常驻夜视行为包 | [发布帖](https://klpbbs.com/thread-172833-1-1.html) |
 | **Bedrock Recipe Renderer** | 把基岩版附加包配方渲染成游戏内界面 PNG,7 类配方机型,可离线批量出图 | [仓库](https://github.com/YesNewBeeBar/bedrock-recipe-renderer) |
 | **NoteCraft** | 录音 → 转写 → AI 整理 → 导出 Markdown 的 Android 应用 | [仓库](https://github.com/YesNewBeeBar/Android-NoteCraft) |
@@ -54,7 +55,7 @@ Minecraft 基岩版附加包开发者,也写 Python / Kotlin 工具。
 - **字体**:[Monocraft](https://github.com/IdreesInc/Monocraft)(Minecraft 风格西文与数字,SIL OFL)与 [缝合像素字体 Fusion Pixel](https://github.com/TakWolf/fusion-pixel-font)(中文 12px 像素字体,SIL OFL),均为本地 woff2,子集转换后共约 800 KB
 - **图标**:[Pixelarticons](https://github.com/halfmage/pixelarticons)(像素图标,MIT)为主,缺失时回退 Lucide / Simple Icons,构建时内联为 SVG
 - **交互**:原生 TypeScript —— 滚动显现、导航高亮、强调色切换、移动端菜单、卡片微光、复制邮箱、Giscus 懒加载;尊重系统"减弱动效"设置
-- **实时数据**:《石头工艺 & 磐石之旅》卡片底部的「数据」按钮会打开一个 MC 物品提示框风格的数据窗口,浏览器直连 [klpbbs-stats](https://github.com/YesNewBeeBar) 公开只读 API,用原生 SVG 现场绘制阅读量 / 下载量阶梯像素折线图与附件下载量饼图;不依赖任何图表库,API 不可达时回退到内置缓存值
+- **实时数据**:浏览器直连 klpbbs-stats 公开只读 API —— 页面加载时用 `/api/v1/threads` 更新首页三个总和与各项目卡片的三项指标;点击卡片底部「数据」还会打开 MC 物品提示框风格的数据窗口,用原生 SVG 现场绘制阅读量 / 下载量阶梯像素折线图与附件下载量饼图。不依赖任何图表库,API 不可达时回退到内置缓存值
 - **评论**:[Giscus](https://giscus.app)
 - **部署**:GitHub Actions → GitHub Pages
 

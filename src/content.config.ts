@@ -28,15 +28,6 @@ const profile = defineCollection({
         }),
       )
       .default([]),
-    stats: z
-      .array(
-        z.object({
-          value: z.string(),
-          suffix: z.string().default(''),
-          label: z.string(),
-        }),
-      )
-      .default([]),
     ctas: z
       .array(
         z.object({

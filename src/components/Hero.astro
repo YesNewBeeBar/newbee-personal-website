@@ -1,15 +1,24 @@
 ---
 import { getProfile } from '../utils/content';
+import { getKlpbbsFallbackTotals } from '../data/klpbbs';
 import { withBase } from '../utils/url';
 import Icon from './Icon.astro';
 
 const profile = (await getProfile()).data;
 const highlights = (profile.highlights ?? []).filter((item) => item && item.text);
-const stats = (profile.stats ?? []).filter((item) => item && item.value);
 const ctas = (profile.ctas ?? []).filter((item) => item && item.label && item.href);
 const socials = (profile.socials ?? []).filter((item) => item && item.href);
 const avatar = profile.avatar ? withBase(profile.avatar) : '';
 const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 'A';
+
+// 首页数据概览:所有已收录帖子的接口数值总和(先显示兜底缓存,页面加载后由脚本更新为实时值)
+const totals = getKlpbbsFallbackTotals();
+const numberFormat = new Intl.NumberFormat('zh-CN');
+const liveTotals = [
+  { field: 'views', label: '全部帖子浏览', value: numberFormat.format(totals.views) },
+  { field: 'replies', label: '全部帖子回复', value: numberFormat.format(totals.replies) },
+  { field: 'downloads', label: '全部附件下载', value: numberFormat.format(totals.downloads) },
+];
 ---
 
 <section id="home" class="hero">
@@ -125,21 +134,21 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
       </div>
     </div>
 
-    {
-      stats.length > 0 && (
-        <ul class="hero-stats" aria-label="数据概览" data-reveal style="--reveal-delay: 280ms">
-          {stats.map((stat) => (
-            <li class="stat">
-              <span class="stat-value num">
-                {stat.value}
-                {stat.suffix && <span class="stat-suffix">{stat.suffix}</span>}
-              </span>
-              <span class="stat-label">{stat.label}</span>
-            </li>
-          ))}
-        </ul>
-      )
-    }
+    <ul
+      class="hero-stats"
+      aria-label="所有已收录帖子的实时数据总和"
+      data-reveal
+      style="--reveal-delay: 280ms"
+    >
+      {
+        liveTotals.map((stat) => (
+          <li class="stat">
+            <span class="stat-value num" data-live-total={stat.field}>{stat.value}</span>
+            <span class="stat-label">{stat.label}</span>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
@@ -365,21 +374,13 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
   }
 
   .stat-value {
-    font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+    font-size: clamp(1.375rem, 2.1vw, 1.75rem);
     font-weight: 700;
     line-height: 1.2;
+    letter-spacing: -0.01em;
     color: var(--mc-green);
     text-shadow: 2px 2px 0 #0d1a0c;
     white-space: nowrap;
-  }
-
-  .stat-suffix {
-    margin-left: var(--space-1);
-    font-family: var(--font-pixel);
-    font-size: 0.875rem;
-    font-weight: 400;
-    color: var(--text-muted);
-    text-shadow: none;
   }
 
   .stat-label {

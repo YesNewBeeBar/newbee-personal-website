@@ -14,5 +14,5 @@ link: 'https://yesnewbeebar.github.io/JNU-gudai-wenxue-questionbank/'
 repo: 'https://github.com/YesNewBeeBar/JNU-gudai-wenxue-questionbank'
 cover: ''
 icon: 'book-open'
-order: 6
+order: 7
 ---

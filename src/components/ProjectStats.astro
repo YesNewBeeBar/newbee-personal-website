@@ -1,13 +1,12 @@
 ---
 import Icon from './Icon.astro';
-import { KLPBBS_API_BASE, KLPBBS_FALLBACK, KLPBBS_FALLBACK_TID } from '../data/klpbbs';
+import { KLPBBS_THREADS, getKlpbbsFallback } from '../data/klpbbs';
 
 const numberFormat = new Intl.NumberFormat('zh-CN');
-const formatDelta = (value: number): string =>
-  value === 0 ? '较上次 0' : `较上次 ${value > 0 ? '+' : '-'}${numberFormat.format(Math.abs(value))}`;
+const fallback = getKlpbbsFallback(KLPBBS_THREADS.stoneAdventure)!;
 
 // 服务端先渲染一份兜底饼图图例,浏览器拿到实时数据后会整体替换
-const fallbackSlices = KLPBBS_FALLBACK.attachments
+const fallbackSlices = fallback.attachments
   .map((item) => ({
     ...item,
     name: item.filename.replace(/\.(mcaddon|mcpack|mcworld|zip)$/i, ''),
@@ -17,13 +16,7 @@ const fallbackTotal = fallbackSlices.reduce((sum, item) => sum + item.downloads,
 const fallbackPercent = (value: number): string => ((value / fallbackTotal) * 100).toFixed(1);
 ---
 
-<dialog
-  class="stats-dialog"
-  data-stats-dialog
-  data-stats-api={KLPBBS_API_BASE}
-  data-stats-default-tid={KLPBBS_FALLBACK_TID}
-  aria-labelledby="stats-dialog-title"
->
+<dialog class="stats-dialog" data-stats-dialog aria-labelledby="stats-dialog-title">
   <div class="stats-window">
     <header class="stats-head">
       <div class="stats-heading">
@@ -56,30 +49,24 @@ const fallbackPercent = (value: number): string => ((value / fallbackTotal) * 10
       <ul class="stats-summary" aria-label="主帖最新累计数据">
         <li class="stats-summary-item mc-slot">
           <span class="stats-summary-value num" data-stats-field="views">
-            {numberFormat.format(KLPBBS_FALLBACK.views)}
+            {numberFormat.format(fallback.views)}
           </span>
-          <span class="stats-summary-label">阅读量</span>
-          <span class="stats-summary-delta" data-stats-delta="views">
-            {formatDelta(KLPBBS_FALLBACK.increment.views)}
-          </span>
+          <span class="stats-summary-label">帖子浏览</span>
+          <span class="stats-summary-delta" data-stats-delta="views">较上次 —</span>
         </li>
         <li class="stats-summary-item mc-slot">
           <span class="stats-summary-value num" data-stats-field="replies">
-            {numberFormat.format(KLPBBS_FALLBACK.replies)}
+            {numberFormat.format(fallback.replies)}
           </span>
-          <span class="stats-summary-label">回复量</span>
-          <span class="stats-summary-delta" data-stats-delta="replies">
-            {formatDelta(KLPBBS_FALLBACK.increment.replies)}
-          </span>
+          <span class="stats-summary-label">帖子回复</span>
+          <span class="stats-summary-delta" data-stats-delta="replies">较上次 —</span>
         </li>
         <li class="stats-summary-item mc-slot">
           <span class="stats-summary-value num" data-stats-field="downloads">
-            {numberFormat.format(KLPBBS_FALLBACK.downloadsTotal)}
+            {numberFormat.format(fallback.downloads)}
           </span>
           <span class="stats-summary-label">附件下载</span>
-          <span class="stats-summary-delta" data-stats-delta="downloads">
-            {formatDelta(KLPBBS_FALLBACK.increment.downloads)}
-          </span>
+          <span class="stats-summary-delta" data-stats-delta="downloads">较上次 —</span>
         </li>
       </ul>
 

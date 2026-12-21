@@ -14,5 +14,5 @@ link: 'https://github.com/YesNewBeeBar/bedrock-recipe-renderer/releases'
 repo: 'https://github.com/YesNewBeeBar/bedrock-recipe-renderer'
 cover: ''
 icon: 'package'
-order: 4
+order: 5
 ---

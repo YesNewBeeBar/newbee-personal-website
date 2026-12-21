@@ -35,21 +35,7 @@ highlights:
 #   gamepad-2 / users / message-square / heart / moon / mic / book-open / package / pickaxe / gem
 # 也支持品牌图标:simple-icons:bilibili / simple-icons:zhihu / simple-icons:wechat / simple-icons:juejin / simple-icons:qq
 
-# ── 数据概览(显示在首页下方,等宽数字;不想要就写 stats: [])──────────
-# 数据来源:苦力怕论坛《石头工艺&磐石之旅》主帖;统一用大致数字(如 100w+),不用频繁更新
-stats:
-  - value: '100w'
-    suffix: '+'
-    label: '主帖浏览'
-  - value: '6w'
-    suffix: '+'
-    label: '论坛附件下载'
-  - value: '2w'
-    suffix: '+'
-    label: '主帖回复'
-  - value: '4'
-    suffix: '种'
-    label: '附加包语言'
+# 说明:首页底部的数据概览(全部帖子浏览 / 回复 / 下载)会自动读取 klpbbs-stats 接口的实时总和,不需要在这里填写。
 
 # ── 首页按钮(第一个是主按钮;href 以 # 开头表示跳到本页板块)────────────
 ctas:
