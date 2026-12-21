@@ -139,6 +139,11 @@ html {
   scrollbar-color: var(--panel-raised) #0c0d10;
 }
 
+/* 数据窗口打开时锁住页面滚动 */
+html.stats-dialog-open {
+  overflow: hidden;
+}
+
 body {
   position: relative;
   min-height: 100vh;

@@ -39,7 +39,7 @@ Minecraft 基岩版附加包开发者,也写 Python / Kotlin 工具。
 
 | 项目 | 简介 | 链接 |
 | --- | --- | --- |
-| **石头工艺 & 磐石之旅** | Minecraft 基岩版冒险附加包:五级压缩石头、二十余种镶髓石珠、磐石大典、石心 / 石盾、七兆封印、石潮事件与多个 BOSS;网易版《石头工艺》已获正版授权上线 | [发布帖](https://klpbbs.com/thread-28013-1-1.html) · [仓库](https://github.com/CTNStudio/StoneAdventure) |
+| **石头工艺 & 磐石之旅** | Minecraft 基岩版冒险附加包:五级压缩石头、二十余种镶髓石珠、磐石大典、石心 / 石盾、七兆封印、石潮事件与多个 BOSS;网易版《石头工艺》已获正版授权上线。主页卡片内点「数据」可看实时阅读量 / 下载量图表 | [发布帖](https://klpbbs.com/thread-28013-1-1.html) · [仓库](https://github.com/CTNStudio/StoneAdventure) |
 | **石头工艺 Java 版** | Java 版重制,新增进度、石盾与散射 / 穿透附魔;支持 NeoForge / Forge / Fabric | [发布帖](https://klpbbs.com/thread-164580-1-1.html) · [仓库](https://github.com/CTNStudio/StoneCraft-JE) |
 | **Bee 的夜视行为包** | 用脚本 API 实现,无需作弊、不影响成就的常驻夜视行为包 | [发布帖](https://klpbbs.com/thread-172833-1-1.html) |
 | **Bedrock Recipe Renderer** | 把基岩版附加包配方渲染成游戏内界面 PNG,7 类配方机型,可离线批量出图 | [仓库](https://github.com/YesNewBeeBar/bedrock-recipe-renderer) |
@@ -54,6 +54,7 @@ Minecraft 基岩版附加包开发者,也写 Python / Kotlin 工具。
 - **字体**:[Monocraft](https://github.com/IdreesInc/Monocraft)(Minecraft 风格西文与数字,SIL OFL)与 [缝合像素字体 Fusion Pixel](https://github.com/TakWolf/fusion-pixel-font)(中文 12px 像素字体,SIL OFL),均为本地 woff2,子集转换后共约 800 KB
 - **图标**:[Pixelarticons](https://github.com/halfmage/pixelarticons)(像素图标,MIT)为主,缺失时回退 Lucide / Simple Icons,构建时内联为 SVG
 - **交互**:原生 TypeScript —— 滚动显现、导航高亮、强调色切换、移动端菜单、卡片微光、复制邮箱、Giscus 懒加载;尊重系统"减弱动效"设置
+- **实时数据**:《石头工艺 & 磐石之旅》卡片底部的「数据」按钮会打开一个 MC 物品提示框风格的数据窗口,浏览器直连 [klpbbs-stats](https://github.com/YesNewBeeBar) 公开只读 API,用原生 SVG 现场绘制阅读量 / 下载量阶梯像素折线图与附件下载量饼图;不依赖任何图表库,API 不可达时回退到内置缓存值
 - **评论**:[Giscus](https://giscus.app)
 - **部署**:GitHub Actions → GitHub Pages
 
@@ -84,10 +85,12 @@ npm run preview  # 预览构建结果
 │  │  ├─ projects/*.md            项目
 │  │  └─ friends/*.md             友链
 │  ├─ data/site.config.ts         强调色预设、Giscus、访问统计
-│  ├─ components/                 各板块组件
+│  ├─ data/klpbbs.ts              论坛数据 API 地址、类型、兜底数据
+│  ├─ components/                 各板块组件(含 ProjectStats 数据窗口)
 │  ├─ layouts/BaseLayout.astro    页面骨架、SEO、主题色恢复
 │  ├─ pages/                      首页与 404(死亡界面风格)
 │  ├─ scripts/main.ts             交互脚本
+│  ├─ scripts/project-stats.ts    数据窗口取数 + 原生 SVG 折线图 / 饼图
 │  └─ styles/global.css           设计系统变量、MC 面板 / 按钮 / Markdown 样式
 ├─ astro.config.mjs
 └─ package.json

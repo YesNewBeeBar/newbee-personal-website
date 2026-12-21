@@ -18,7 +18,7 @@ const projects = (await getCollection('projects')).sort(
 
         <div class="project-grid">
           {projects.map((project, index) => {
-            const { title, summary, tags, metrics, link, repo, cover, icon } = project.data;
+            const { title, summary, tags, metrics, link, repo, cover, icon, klpbbsThreadId } = project.data;
             const href = link || repo || '';
             const coverSrc = cover ? withBase(cover) : '';
             // icon 既可以填像素图标名(如 moon),也可以填本地图片路径或网络链接(如 '/images/projects/xxx.png')
@@ -102,7 +102,7 @@ const projects = (await getCollection('projects')).sort(
 
                   {tags.length > 0 && <p class="project-tags num">{tags.join(' / ')}</p>}
 
-                  {(link || repo) && (
+                  {(link || repo || klpbbsThreadId) && (
                     <div class="project-links">
                       {link && (
                         <a
@@ -125,6 +125,19 @@ const projects = (await getCollection('projects')).sort(
                           源码
                           <Icon name="external-link" size={16} />
                         </a>
+                      )}
+                      {klpbbsThreadId && (
+                        <button
+                          type="button"
+                          class="project-link project-stats-trigger"
+                          data-stats-open
+                          data-stats-tid={klpbbsThreadId}
+                          data-stats-title={title}
+                          aria-haspopup="dialog"
+                        >
+                          数据
+                          <Icon name="chart-bar" size={16} />
+                        </button>
                       )}
                     </div>
                   )}
@@ -391,6 +404,12 @@ const projects = (await getCollection('projects')).sort(
 
   .project-link:hover {
     color: #ffffff;
+  }
+
+  /* 「数据」按钮:强调色,点了打开实时统计窗口 */
+  .project-stats-trigger {
+    color: var(--accent);
+    cursor: pointer;
   }
 
   @media (min-width: 980px) {

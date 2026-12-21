@@ -109,6 +109,8 @@ const projects = defineCollection({
     repo: z.string().default(''),
     cover: z.string().default(''),
     icon: z.string().default('folder'),
+    /** 苦力怕论坛帖子 ID:填了之后卡片底部会多一个「数据」按钮,打开实时统计图表 */
+    klpbbsThreadId: z.number().optional(),
     order: z.number().default(99),
   }),
 });

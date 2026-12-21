@@ -9,6 +9,7 @@ import Friends from '../components/Friends.astro';
 import Guestbook from '../components/Guestbook.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import ProjectStats from '../components/ProjectStats.astro';
 
 const projectCount = (await getCollection('projects')).length;
 const friendCount = (await getCollection('friends')).filter((item) => item.data.url && item.data.name).length;
@@ -36,4 +37,5 @@ const navItems = [
     <Contact />
   </main>
   <Footer />
+  <ProjectStats />
 </BaseLayout>

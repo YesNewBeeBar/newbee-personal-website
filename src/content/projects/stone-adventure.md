@@ -14,5 +14,6 @@ link: 'https://klpbbs.com/thread-28013-1-1.html'
 repo: 'https://github.com/CTNStudio/StoneAdventure'
 cover: '/images/projects/stone-adventure.jpg'   # 本地图片(public/images/projects/)
 icon: 'gem'
+klpbbsThreadId: 28013           # 苦力怕论坛帖子 ID:有它卡片底部就会显示「数据」按钮(实时统计图表)
 order: 1
 ---
