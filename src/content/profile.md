@@ -36,16 +36,16 @@ highlights:
 # 也支持品牌图标:simple-icons:bilibili / simple-icons:zhihu / simple-icons:wechat / simple-icons:juejin / simple-icons:qq
 
 # ── 数据概览(显示在首页下方,等宽数字;不想要就写 stats: [])──────────
-# 数据来源:苦力怕论坛《石头工艺&磐石之旅》主帖(截至 2026-12-17)
+# 数据来源:苦力怕论坛《石头工艺&磐石之旅》主帖;统一用大致数字(如 100w+),不用频繁更新
 stats:
-  - value: '108万'
+  - value: '100w'
     suffix: '+'
     label: '主帖浏览'
-  - value: '6.3万'
+  - value: '6w'
     suffix: '+'
     label: '论坛附件下载'
-  - value: '20,908'
-    suffix: ''
+  - value: '2w'
+    suffix: '+'
     label: '主帖回复'
   - value: '4'
     suffix: '种'

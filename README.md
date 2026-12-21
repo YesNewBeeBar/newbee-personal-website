@@ -22,7 +22,7 @@ Minecraft 基岩版附加包开发者,也写 Python / Kotlin 工具。
 
 一个 **Minecraft 低像素风格**的单页站点:深板岩像素底纹、石头斜面面板、附魔紫边框的物品提示框卡片、物品栏凹槽与经验绿数字,搭配 Monocraft + 缝合像素字体。用 Astro 静态构建,页面内容全部由 Markdown 驱动,推送到 `main` 后由 GitHub Actions 自动部署到 GitHub Pages。图标与字体都打包进站点,不依赖外部资源 CDN。
 
-- **主帖数据**(苦力怕论坛《石头工艺&磐石之旅》,截至 2026-12-17):浏览 108 万+ · 回复 20,908 · 附件下载 6.3 万+ · 4 种语言版本
+- **主帖数据**(苦力怕论坛《石头工艺&磐石之旅》,大致数字):浏览 100 万+ · 回复 2 万+ · 附件下载 6 万+ · 4 种语言版本
 
 ## 页面内容
 
@@ -44,7 +44,7 @@ Minecraft 基岩版附加包开发者,也写 Python / Kotlin 工具。
 | **Bee 的夜视行为包** | 用脚本 API 实现,无需作弊、不影响成就的常驻夜视行为包 | [发布帖](https://klpbbs.com/thread-172833-1-1.html) |
 | **Bedrock Recipe Renderer** | 把基岩版附加包配方渲染成游戏内界面 PNG,7 类配方机型,可离线批量出图 | [仓库](https://github.com/YesNewBeeBar/bedrock-recipe-renderer) |
 | **NoteCraft** | 录音 → 转写 → AI 整理 → 导出 Markdown 的 Android 应用 | [仓库](https://github.com/YesNewBeeBar/Android-NoteCraft) |
-| **中国古代文学史 · 期末题库** | 可离线使用的课程复习网页题库:自动判分、错题本与 87 篇背诵篇目自测 | [在线体验](https://yesnewbeebar.github.io/JNU-gudai-wenxue-questionbank/) · [仓库](https://github.com/YesNewBeeBar/JNU-gudai-wenxue-questionbank) |
+| **中国古代文学史 · 期末题库** | 可离线使用的课程复习网页题库:自动判分、错题本与 80+ 篇背诵篇目自测 | [在线体验](https://yesnewbeebar.github.io/JNU-gudai-wenxue-questionbank/) · [仓库](https://github.com/YesNewBeeBar/JNU-gudai-wenxue-questionbank) |
 
 ## 设计与技术
 
