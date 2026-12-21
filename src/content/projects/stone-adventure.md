@@ -5,7 +5,7 @@ summary: '持续更新的 Minecraft 基岩版冒险附加包:以五级压缩石�
 tags: ['Minecraft 基岩版', '行为包 + 资源包', 'JavaScript']
 link: 'https://klpbbs.com/thread-28013-1-1.html'
 repo: 'https://github.com/CTNStudio/StoneAdventure'
-cover: '/images/projects/stone-adventure.jpg'   # 本地图片(public/images/projects/)
+cover: '/images/projects/stone-adventure.png'   # 本地图片(public/images/projects/)
 icon: 'gem'
 klpbbsThreadId: 28013           # 苦力怕论坛帖子 ID:卡片指标实时读取接口(帖子浏览/回复/下载),并显示「数据」按钮
 order: 1
