@@ -34,8 +34,8 @@ const friends = (await getCollection('friends'))
                         <img
                           src={avatarSrc}
                           alt=""
-                          width="44"
-                          height="44"
+                          width="48"
+                          height="48"
                           loading="lazy"
                           decoding="async"
                           onerror="this.remove()"
@@ -47,7 +47,7 @@ const friends = (await getCollection('friends'))
                     <span class="friend-name">
                       {name}
                       <span class="friend-arrow" aria-hidden="true">
-                        <Icon name="arrow-up-right" size={14} />
+                        <Icon name="arrow-right" size={18} />
                       </span>
                     </span>
                     {description && <span class="friend-desc">{description}</span>}
@@ -75,6 +75,7 @@ const friends = (await getCollection('friends'))
     min-width: 0;
   }
 
+  /* 友链卡片:MC 石质按钮造型,可整块点击 */
   .friend-card {
     position: relative;
     display: flex;
@@ -82,13 +83,18 @@ const friends = (await getCollection('friends'))
     align-items: center;
     gap: var(--space-4);
     min-width: 0;
-    padding: var(--space-4) var(--space-5);
+    padding: var(--space-4);
     overflow: hidden;
-    background: var(--surface-1);
-    border-radius: var(--radius-lg);
+    background-color: var(--panel);
+    border: 2px solid var(--outline);
+    box-shadow:
+      inset 2px 2px 0 var(--bevel-light),
+      inset -2px -3px 0 var(--bevel-dark),
+      0 4px 0 rgb(0 0 0 / 0.42);
     transition:
-      background-color 0.2s ease,
-      transform 0.25s var(--ease);
+      background-color 0.1s linear,
+      transform 0.1s linear,
+      box-shadow 0.1s linear;
   }
 
   .friend-card::before {
@@ -98,15 +104,19 @@ const friends = (await getCollection('friends'))
     pointer-events: none;
     background: radial-gradient(
       220px circle at var(--mx, 50%) var(--my, 50%),
-      rgb(255 255 255 / 0.05),
+      rgb(var(--accent-rgb) / 0.12),
       transparent 65%
     );
     opacity: 0;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.2s linear;
   }
 
   .friend-card:hover {
-    background: var(--surface-2);
+    background-color: var(--panel-raised);
+    box-shadow:
+      inset 2px 2px 0 rgb(255 255 255 / 0.24),
+      inset -2px -3px 0 rgb(0 0 0 / 0.42),
+      0 6px 0 rgb(0 0 0 / 0.42);
     transform: translateY(-2px);
   }
 
@@ -114,21 +124,32 @@ const friends = (await getCollection('friends'))
     opacity: 1;
   }
 
+  .friend-card:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 2px 2px 0 rgb(0 0 0 / 0.35),
+      inset -2px -2px 0 rgb(255 255 255 / 0.12);
+  }
+
+  /* 头像放在物品槽里 */
   .friend-avatar {
     position: relative;
     z-index: 1;
     display: grid;
     flex: none;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     overflow: hidden;
     font-family: var(--font-mono);
-    font-size: 0.9375rem;
-    font-weight: 500;
+    font-size: 1rem;
+    font-weight: 700;
     color: var(--text-secondary);
-    background: var(--surface-3);
-    border-radius: var(--radius-md);
+    background-color: var(--slot-deep);
+    border: 2px solid var(--outline);
+    box-shadow:
+      inset 2px 2px 0 rgb(0 0 0 / 0.55),
+      inset -2px -2px 0 rgb(255 255 255 / 0.08);
   }
 
   .friend-avatar img {
@@ -153,22 +174,24 @@ const friends = (await getCollection('friends'))
   .friend-name {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-1);
+    gap: var(--space-2);
+    font-family: var(--font-main);
     font-size: 0.9375rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.5;
-    color: var(--text);
+    color: #ffffff;
+    text-shadow: var(--text-shadow);
   }
 
   .friend-arrow {
     display: inline-grid;
     place-items: center;
-    color: var(--text-muted);
+    color: var(--accent);
     opacity: 0;
-    transform: translate(-2px, 2px);
+    transform: translateX(-4px);
     transition:
-      opacity 0.2s ease,
-      transform 0.25s var(--ease);
+      opacity 0.1s linear,
+      transform 0.12s steps(2, end);
   }
 
   .friend-card:hover .friend-arrow {
@@ -179,25 +202,21 @@ const friends = (await getCollection('friends'))
   .friend-desc {
     display: -webkit-box;
     overflow: hidden;
+    font-family: var(--font-pixel);
     font-size: 0.8125rem;
-    line-height: 1.65;
+    line-height: 1.7;
     color: var(--text-secondary);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
   }
 
-  @media (min-width: 1100px) {
+  @media (min-width: 900px) {
     .friend-item {
-      grid-column: span 3;
-    }
-
-    .friend-card {
-      padding: var(--space-4);
-      gap: var(--space-3);
+      grid-column: span 4;
     }
   }
 
-  @media (min-width: 640px) and (max-width: 1099px) {
+  @media (min-width: 640px) and (max-width: 899px) {
     .friend-item {
       grid-column: span 6;
     }

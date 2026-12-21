@@ -1,37 +1,82 @@
 /* ==========================================================================
-   全局样式 · 设计系统
-   - 颜色:中性深灰阶 + 1 个强调色(仅用于主按钮、导航当前项、序号、状态点)
-   - 栅格:12 列 / 1200px 容器 / 24px 列间距;间距全部取自 8px 刻度变量
-   - 字体:英文与正文 Inter(无衬线),数字、日期、代码 JetBrains Mono(等宽,等宽数字)
-   - 层级:靠留白和卡片底色区分,不用装饰性描边、渐变和发光
+   全局样式 · Minecraft 低像素风格设计系统
+   - 字体:Monocraft(Minecraft 风格西文/数字, OFL)+ 缝合像素字体 Fusion Pixel 12px(中文, OFL)
+   - 图标:Pixelarticons 像素图标(MIT),缺失时回退 Lucide / Simple Icons
+   - 质感:深板岩像素底纹 + 石头面板 + 2px 黑描边 + 亮/暗斜面(bevel),物品栏凹槽
+   - 颜色:灰阶石头 + 1 个强调色(默认 MC 金 #ffaa00);经验绿只用于数据数字,物品提示框用附魔紫边框
+   - 栅格:12 列 / 1200px 容器;间距取自 8px 刻度变量
    ========================================================================== */
+
+@font-face {
+  font-family: 'Monocraft';
+  src: url('../assets/fonts/monocraft-regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Monocraft';
+  src: url('../assets/fonts/monocraft-bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fusion Pixel';
+  src: url('../assets/fonts/fusion-pixel-12px-zh-hans.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
 :root {
   color-scheme: dark;
 
-  /* ── 颜色 ─────────────────────────────────────────────────────────── */
-  --bg: #0a0b0d;
-  --surface-1: #121417; /* 卡片 */
-  --surface-2: #171a1e; /* 卡片悬停 / 次级按钮 */
-  --surface-3: #1e2227; /* 小标签底座 / 图标底座 */
-  --text: #f2f4f5;
-  --text-secondary: #a4acb4;
-  --text-muted: #6f7881;
-  --line: rgb(255 255 255 / 0.07);
+  /* ── 石头与界面底色 ─────────────────────────────────────────────────── */
+  --bg: #15171b;
+  --panel: #2a2d34;
+  --panel-raised: #343840;
+  --panel-dark: #202329;
+  --slot: #1b1e24;
+  --slot-deep: #13151a;
+  --tooltip-bg: #110f17;
+  --outline: #060709;
+  --bevel-light: rgb(255 255 255 / 0.17);
+  --bevel-mid: rgb(255 255 255 / 0.07);
+  --bevel-dark: rgb(0 0 0 / 0.48);
 
-  /* ── 强调色(默认 mono 黑白灰) ──────────────────────────────────────── */
-  --accent: #f2f4f5;
-  --accent-hover: #ffffff;
-  --accent-rgb: 242 244 245;
-  --accent-contrast: #0a0b0d;
+  /* ── 文字 ─────────────────────────────────────────────────────────── */
+  --text: #f4f5f6;
+  --text-secondary: #c2c7ce;
+  --text-muted: #8b929c;
+  --text-shadow: 2px 2px 0 #15171b;
+
+  /* ── MC 语义色 ────────────────────────────────────────────────────── */
+  --mc-green: #7be06b; /* 经验绿:数据数字 */
+  --mc-green-btn: #35822f; /* 主按钮绿(类似 MC「完成」按钮) */
+  --mc-green-btn-hover: #3f9638;
+  --mc-green-shadow: #143d12;
+  --mc-aqua: #6fd9e8; /* 链接 / 在线预览 */
+  --mc-red: #ff5f5f; /* 404 / 警告 */
+  --tip-a: #6a3fe0;
+  --tip-b: #4a27ad;
+  --tip-c: #2a1268;
+  --tip-hover-a: #9d7dff;
+
+  /* ── 强调色(默认 amber = MC 金 #ffaa00) ───────────────────────────── */
+  --accent: #ffaa00;
+  --accent-rgb: 255 170 0;
+  --accent-hover: #ffbe3d;
+  --accent-contrast: #1f1500;
 
   /* ── 字体 ─────────────────────────────────────────────────────────── */
-  --font-sans: 'Inter Variable', 'Inter', 'PingFang SC', 'HarmonyOS Sans SC', 'Noto Sans SC',
-    'Microsoft YaHei', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Code',
-    'SFMono-Regular', Consolas, monospace;
+  --font-main: 'Monocraft', 'Fusion Pixel', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-pixel: 'Fusion Pixel', 'Monocraft', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'Monocraft', 'Fusion Pixel', ui-monospace, Consolas, monospace;
 
-  /* ── 间距刻度(8px 基准:4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96) ──── */
+  /* ── 间距刻度(8px 基准) ───────────────────────────────────────────── */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -42,41 +87,38 @@
   --space-8: 64px;
   --space-9: 96px;
 
-  /* ── 栅格与布局 ────────────────────────────────────────────────────── */
+  /* ── 栅格与布局 ───────────────────────────────────────────────────── */
   --container: 1200px;
   --gutter: clamp(16px, 2.4vw, 24px);
-  --header-h: 72px;
-  --section-pad: clamp(56px, 8vw, 96px);
+  --header-h: 68px;
+  --section-pad: clamp(48px, 6.5vw, 80px);
 
-  /* ── 圆角 ─────────────────────────────────────────────────────────── */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-
+  /* ── 阴影 / 动效 ──────────────────────────────────────────────────── */
+  --shadow-drop: 0 4px 0 rgb(0 0 0 / 0.42);
+  --shadow-drop-lg: 0 6px 0 rgb(0 0 0 / 0.42);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ── 强调色预设(默认 mono 在 :root 里) ─────────────────────────────────── */
+/* ── 强调色预设(默认 amber 在 :root 里) ─────────────────────────────────── */
+:root[data-accent='mono'] {
+  --accent: #e8ebee;
+  --accent-rgb: 232 235 238;
+  --accent-hover: #ffffff;
+  --accent-contrast: #14161a;
+}
+
 :root[data-accent='emerald'] {
-  --accent: #34d399;
-  --accent-hover: #6ee7b7;
-  --accent-rgb: 52 211 153;
-  --accent-contrast: #04130d;
+  --accent: #5fd35f;
+  --accent-rgb: 95 211 95;
+  --accent-hover: #84e683;
+  --accent-contrast: #06210a;
 }
 
 :root[data-accent='violet'] {
-  --accent: #a78bfa;
-  --accent-hover: #c4b5fd;
-  --accent-rgb: 167 139 250;
-  --accent-contrast: #130722;
-}
-
-:root[data-accent='amber'] {
-  --accent: #fbbf24;
-  --accent-hover: #fcd34d;
-  --accent-rgb: 251 191 36;
-  --accent-contrast: #1d1302;
+  --accent: #b58cff;
+  --accent-rgb: 181 140 255;
+  --accent-hover: #cbb0ff;
+  --accent-contrast: #160a2e;
 }
 
 /* ── 基础重置 ───────────────────────────────────────────────────────────── */
@@ -94,22 +136,35 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + var(--space-4));
   -webkit-text-size-adjust: 100%;
-  scrollbar-color: rgb(255 255 255 / 0.14) transparent;
+  scrollbar-color: var(--panel-raised) #0c0d10;
 }
 
 body {
+  position: relative;
   min-height: 100vh;
-  color: var(--text);
-  font-family: var(--font-sans);
+  font-family: var(--font-main);
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.9;
+  color: var(--text);
   background-color: var(--bg);
-  background-image: radial-gradient(72rem 36rem at 50% -14rem, rgb(255 255 255 / 0.04), transparent 70%);
-  background-repeat: no-repeat;
+  background-image: url('../assets/textures/deepslate.svg');
+  background-size: 64px 64px;
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+}
+
+/* 顶部强调色微光 + 底部压暗,让石头底纹不抢内容 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(56rem 30rem at 50% -10rem, rgb(var(--accent-rgb) / 0.09), transparent 70%),
+    linear-gradient(to bottom, rgb(10 11 14 / 0.15), rgb(10 11 14 / 0.55));
 }
 
 img,
@@ -143,9 +198,10 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-family: var(--font-main);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
   text-wrap: balance;
 }
 
@@ -154,33 +210,34 @@ p {
 }
 
 ::selection {
-  color: #ffffff;
-  background: rgb(var(--accent-rgb) / 0.28);
+  color: var(--accent-contrast);
+  background: var(--accent);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 6px;
+  outline-offset: 2px;
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 14px;
+  height: 14px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #0d0e11;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgb(255 255 255 / 0.12);
-  border: 3px solid var(--bg);
-  border-radius: 999px;
+  background: var(--panel-raised);
+  border: 2px solid #0d0e11;
+  box-shadow:
+    inset 2px 2px 0 rgb(255 255 255 / 0.16),
+    inset -2px -2px 0 rgb(0 0 0 / 0.4);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(255 255 255 / 0.24);
+  background: #424752;
 }
 
 /* ── 布局与栅格 ─────────────────────────────────────────────────────────── */
@@ -210,13 +267,12 @@ p {
   vertical-align: middle;
 }
 
-/* 等宽数字 / 英文标签:字体 JetBrains Mono + 等宽数字对齐 */
+/* 等宽数字 / 英文标签 */
 .num,
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
-  letter-spacing: -0.01em;
 }
 
 .sr-only {
@@ -238,16 +294,48 @@ p {
   z-index: 300;
   padding: var(--space-2) var(--space-4);
   font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--accent-contrast);
-  background: var(--accent);
-  border-radius: var(--radius-sm);
-  transform: translateY(-220%);
-  transition: transform 0.2s var(--ease);
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 var(--mc-green-shadow);
+  background: var(--mc-green-btn);
+  border: 2px solid var(--outline);
+  box-shadow:
+    inset 2px 2px 0 rgb(255 255 255 / 0.25),
+    inset -2px -2px 0 rgb(0 0 0 / 0.35);
+  transform: translateY(-240%);
+  transition: transform 0.15s var(--ease);
 }
 
 .skip-link:focus {
   transform: none;
+}
+
+/* ── Minecraft 面板 / 凹槽 ──────────────────────────────────────────────── */
+.mc-panel {
+  background-color: var(--panel);
+  border: 2px solid var(--outline);
+  box-shadow:
+    inset 2px 2px 0 var(--bevel-light),
+    inset -2px -3px 0 var(--bevel-dark),
+    var(--shadow-drop);
+}
+
+.mc-panel-dark {
+  background-color: var(--panel-dark);
+  border: 2px solid var(--outline);
+  box-shadow:
+    inset 2px 2px 0 rgb(255 255 255 / 0.08),
+    inset -2px -3px 0 rgb(0 0 0 / 0.5),
+    var(--shadow-drop);
+}
+
+/* 物品栏凹槽:深底 + 左上阴影 + 右下微亮 */
+.mc-slot {
+  background-color: var(--slot);
+  border: 2px solid var(--outline);
+  box-shadow:
+    inset 2px 2px 0 rgb(0 0 0 / 0.55),
+    inset -2px -2px 0 rgb(255 255 255 / 0.08);
 }
 
 /* ── 滚动显现动画(由 src/scripts/main.ts 触发) ───────────────────────────── */
@@ -256,13 +344,13 @@ p {
 }
 
 .js [data-reveal].is-revealed {
-  animation: reveal-up 0.6s var(--ease) var(--reveal-delay, 0ms) both;
+  animation: reveal-up 0.45s var(--ease) var(--reveal-delay, 0ms) both;
 }
 
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -270,52 +358,63 @@ p {
   }
 }
 
-/* ── 按钮 ───────────────────────────────────────────────────────────────── */
+/* ── 按钮(MC 石质按钮 / 绿色主按钮) ─────────────────────────────────────── */
 .btn {
+  --btn-bg: var(--panel-raised);
+  --btn-shadow: #14161a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  height: 44px;
+  min-height: 44px;
   padding: 0 var(--space-5);
+  font-family: var(--font-main);
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1;
+  letter-spacing: 0.02em;
   white-space: nowrap;
-  border-radius: 999px;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 var(--btn-shadow);
+  background-color: var(--btn-bg);
+  border: 2px solid var(--outline);
+  box-shadow:
+    inset 2px 2px 0 rgb(255 255 255 / 0.22),
+    inset -2px -3px 0 rgb(0 0 0 / 0.38),
+    0 3px 0 rgb(0 0 0 / 0.45);
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.25s var(--ease);
+    background-color 0.1s linear,
+    transform 0.08s linear,
+    box-shadow 0.08s linear;
 }
 
 .btn:hover {
+  background-color: #434955;
   transform: translateY(-1px);
 }
 
 .btn:active {
-  transform: translateY(0);
+  transform: translateY(2px);
+  box-shadow:
+    inset 2px 2px 0 rgb(0 0 0 / 0.35),
+    inset -2px -2px 0 rgb(255 255 255 / 0.12);
 }
 
 .btn-primary {
-  color: var(--accent-contrast);
-  background: var(--accent);
+  --btn-bg: var(--mc-green-btn);
+  --btn-shadow: var(--mc-green-shadow);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background-color: var(--mc-green-btn-hover);
 }
 
 .btn-secondary {
-  color: var(--text);
-  background: var(--surface-2);
+  --btn-bg: var(--panel-raised);
+  --btn-shadow: #14161a;
 }
 
-.btn-secondary:hover {
-  background: var(--surface-3);
-}
-
-/* ── 社交图标按钮(首页、联系我共用) ─────────────────────────────────────── */
+/* ── 社交图标按钮(物品栏槽位) ─────────────────────────────────────────────── */
 .social-list {
   display: flex;
   flex-wrap: wrap;
@@ -325,28 +424,37 @@ p {
 .social-link {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   color: var(--text-secondary);
-  background: var(--surface-1);
-  border-radius: var(--radius-md);
+  background-color: var(--slot);
+  border: 2px solid var(--outline);
+  box-shadow:
+    inset 2px 2px 0 rgb(0 0 0 / 0.55),
+    inset -2px -2px 0 rgb(255 255 255 / 0.08),
+    0 3px 0 rgb(0 0 0 / 0.4);
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s var(--ease);
+    background-color 0.1s linear,
+    color 0.1s linear,
+    transform 0.08s linear,
+    box-shadow 0.08s linear;
 }
 
 .social-link:hover {
-  color: var(--text);
-  background: var(--surface-3);
-  transform: translateY(-1px);
+  color: var(--accent);
+  background-color: var(--panel-raised);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 2px 2px 0 rgb(255 255 255 / 0.14),
+    inset -2px -2px 0 rgb(0 0 0 / 0.3),
+    0 5px 0 rgb(0 0 0 / 0.4);
 }
 
-/* ── 板块标题(序号 + 英文小标 + 中文标题 + 说明) ───────────────────────── */
+/* ── 板块标题(金色序号 + 白色像素大标题) ─────────────────────────────────── */
 .sec-head {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
   max-width: 720px;
   margin-bottom: var(--space-7);
 }
@@ -355,13 +463,14 @@ p {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-family: var(--font-main);
+  font-size: 0.8125rem;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--accent);
+  text-shadow: var(--text-shadow);
 }
 
 .sec-kicker .num {
@@ -370,23 +479,24 @@ p {
 
 .sec-kicker .rule {
   width: 24px;
-  height: 1px;
-  background: var(--text-muted);
-  opacity: 0.5;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 2px 2px 0 rgb(0 0 0 / 0.45);
 }
 
 .sec-title {
-  font-size: clamp(1.5rem, 2.8vw, 2rem);
-  font-weight: 600;
+  font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.02em;
   color: var(--text);
+  text-shadow: 3px 3px 0 #101216;
 }
 
 .sec-sub {
-  max-width: 600px;
+  max-width: 620px;
+  font-family: var(--font-pixel);
   font-size: 0.9375rem;
-  line-height: 1.75;
+  line-height: 1.9;
   color: var(--text-secondary);
 }
 
@@ -396,45 +506,46 @@ p {
 }
 
 .markdown p {
+  font-family: var(--font-pixel);
   font-size: 1rem;
-  line-height: 1.85;
+  line-height: 1.95;
   color: var(--text-secondary);
 }
 
 .markdown > p:first-child {
   font-size: 1.0625rem;
-  line-height: 1.8;
+  line-height: 1.9;
   color: var(--text);
 }
 
 .markdown strong {
-  font-weight: 600;
-  color: var(--text);
+  font-weight: 700;
+  color: var(--accent);
 }
 
 .markdown a {
-  color: var(--text);
+  color: var(--mc-aqua);
   text-decoration: underline;
-  text-decoration-color: rgb(var(--accent-rgb) / 0.55);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s ease;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: color 0.1s linear;
 }
 
 .markdown a:hover {
-  text-decoration-color: var(--accent);
+  color: #ffffff;
 }
 
 .markdown ul,
 .markdown ol {
   display: grid;
   gap: var(--space-2);
-  padding-left: 1.25em;
+  padding-left: 1.2em;
+  font-family: var(--font-pixel);
   color: var(--text-secondary);
 }
 
 .markdown ul {
-  list-style: disc;
+  list-style: square;
 }
 
 .markdown ol {
@@ -442,7 +553,7 @@ p {
 }
 
 .markdown li::marker {
-  color: var(--text-muted);
+  color: var(--accent);
 }
 
 .markdown code {
@@ -450,8 +561,8 @@ p {
   font-family: var(--font-mono);
   font-size: 0.875em;
   color: var(--text);
-  background: var(--surface-2);
-  border-radius: 6px;
+  background: var(--slot-deep);
+  border: 1px solid var(--outline);
 }
 
 /* ── 减弱动效偏好 ───────────────────────────────────────────────────────── */

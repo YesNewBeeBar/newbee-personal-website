@@ -4,27 +4,34 @@ import Icon from '../components/Icon.astro';
 import { withBase } from '../utils/url';
 ---
 
-<BaseLayout title="页面不存在 · 404">
+<BaseLayout title="区块未找到 · 404">
   <main class="notfound">
     <div class="container notfound-inner">
+      <span class="notfound-skull" aria-hidden="true">
+        <Icon name="skull" size={64} />
+      </span>
       <p class="notfound-code num" aria-hidden="true">404</p>
-      <h1 class="notfound-title">页面不存在</h1>
+      <h1 class="notfound-title">区块未找到</h1>
       <p class="notfound-desc">你访问的地址有误,或者该页面已被移除。</p>
       <a class="btn btn-primary" href={withBase('/')}>
-        <Icon name="arrow-left" size={16} />
-        回到首页
+        <Icon name="arrow-left" size={18} />
+        重生 · 回到首页
       </a>
     </div>
   </main>
 </BaseLayout>
 
 <style>
+  /* 致敬 MC 死亡界面:暗红渐晕 + 红色像素大字 */
   .notfound {
     display: grid;
     place-items: center;
     min-height: 100svh;
     padding-block: var(--space-8);
     text-align: center;
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 45%, rgb(88 18 18 / 0.55), transparent 70%),
+      linear-gradient(to bottom, rgb(8 8 10 / 0.5), rgb(8 8 10 / 0.82));
   }
 
   .notfound-inner {
@@ -34,23 +41,36 @@ import { withBase } from '../utils/url';
     gap: var(--space-4);
   }
 
+  .notfound-skull {
+    display: grid;
+    place-items: center;
+    color: var(--mc-red);
+    filter: drop-shadow(3px 3px 0 #1a0505);
+  }
+
   .notfound-code {
+    font-family: var(--font-main);
     font-size: clamp(4rem, 14vw, 7rem);
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1;
-    color: var(--text);
+    color: var(--mc-red);
+    text-shadow: 5px 5px 0 #2a0808;
   }
 
   .notfound-title {
-    font-size: clamp(1.375rem, 2.6vw, 1.75rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-main);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 3px 3px 0 #101216;
   }
 
   .notfound-desc {
     max-width: 26em;
     margin-bottom: var(--space-2);
+    font-family: var(--font-pixel);
     font-size: 0.9375rem;
+    line-height: 1.8;
     color: var(--text-secondary);
   }
 </style>

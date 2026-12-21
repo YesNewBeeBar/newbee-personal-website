@@ -1,9 +1,11 @@
 ---
 /**
  * 图标组件:构建时把图标(内联 SVG)直接写进页面,运行时不需要联网加载图标库。
- * 用法:<Icon name="lucide:mail" size={18} />
- * 支持两套图标:lucide:* 和 simple-icons:*;名字写错时自动退回到通用链接图标。
+ * 用法:<Icon name="mail" size={18} />
+ * 默认优先使用 Pixelarticons 像素图标(MIT),自动把常见 Lucide 名字映射过去;
+ * 找不到时回退 Lucide / Simple Icons(品牌图标写 'simple-icons:bilibili')。
  */
+import pixelarticons from '@iconify-json/pixelarticons/icons.json';
 import lucide from '@iconify-json/lucide/icons.json';
 import simpleIcons from '@iconify-json/simple-icons/icons.json';
 import { getIconData, iconToSVG } from '@iconify/utils';
@@ -15,13 +17,67 @@ interface Props {
   label?: string;
 }
 
-const { name = 'lucide:link', size = '1em', class: className, label } = Astro.props;
+const { name = 'link', size = '1em', class: className, label } = Astro.props;
 
-const sets: Record<string, any> = { lucide, 'simple-icons': simpleIcons };
+// 内容里常用的 Lucide 名字 → Pixelarticons 像素图标名
+const PIXEL_ALIAS: Record<string, string> = {
+  'gamepad-2': 'gamepad',
+  'message-square': 'message-text',
+  'message-circle': 'message',
+  'map-pin': 'map-pin',
+  'book-open': 'book-open',
+  'gem': 'diamond-gem',
+  'pickaxe': 'tools',
+  'activity': 'chart-line',
+  'layers': 'blocks',
+  'arrow-up-right': 'external-link',
+  'palette': 'colors-swatch',
+  'menu': 'menu',
+  'close': 'close',
+  'copy': 'copy',
+  'check': 'check',
+  'clock': 'clock',
+  'mail': 'mail',
+  'heart': 'heart',
+  'rss': 'rss',
+  'send': 'send',
+  'globe': 'globe',
+  'link': 'link',
+  'terminal': 'terminal',
+  'compass': 'compass',
+  'package': 'package',
+  'mic': 'mic',
+  'moon': 'moon',
+  'folder': 'folder',
+  'users': 'users',
+  'user': 'user',
+  'briefcase': 'briefcase',
+  'github': 'github',
+  'external-link': 'external-link',
+  'arrow-right': 'arrow-right',
+  'arrow-left': 'arrow-left',
+  'arrow-up': 'arrow-up',
+  'arrow-down': 'arrow-down',
+};
+
+const sets: Record<string, any> = {
+  pixelarticons: pixelarticons,
+  lucide: lucide,
+  'simple-icons': simpleIcons,
+};
+
 const raw = String(name ?? '');
-const [prefix, iconName] = raw.includes(':') ? raw.split(':') : ['lucide', raw];
-const set = sets[prefix];
-const icon = (set && getIconData(set, iconName)) || getIconData(lucide, 'link');
+let icon;
+if (raw.includes(':')) {
+  const [rawPrefix, iconName] = raw.split(':');
+  const prefix = rawPrefix === 'pixel' ? 'pixelarticons' : rawPrefix;
+  const set = sets[prefix];
+  icon = set ? getIconData(set, iconName) : undefined;
+} else {
+  const pixelName = PIXEL_ALIAS[raw] ?? raw;
+  icon = getIconData(pixelarticons, pixelName) || getIconData(lucide, raw);
+}
+if (!icon) icon = getIconData(pixelarticons, 'link');
 const svg = iconToSVG(icon!, { height: '1em' });
 ---
 
@@ -31,6 +87,7 @@ const svg = iconToSVG(icon!, { height: '1em' });
   width={size}
   height={size}
   class:list={['icon', className]}
+  shape-rendering="crispEdges"
   role={label ? 'img' : undefined}
   aria-label={label}
   aria-hidden={label ? undefined : 'true'}

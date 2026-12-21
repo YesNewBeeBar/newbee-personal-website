@@ -51,7 +51,9 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
             <ul class="hero-meta" data-reveal style="--reveal-delay: 160ms">
               {highlights.map((item) => (
                 <li>
-                  <Icon name={item.icon} size={15} />
+                  <span class="meta-icon">
+                    <Icon name={item.icon} size={16} />
+                  </span>
                   <span>{item.text}</span>
                 </li>
               ))}
@@ -68,7 +70,7 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
                   class:list={['btn', index === 0 ? 'btn-primary' : 'btn-secondary']}
                 >
                   {cta.label}
-                  {index === 0 && <Icon name="arrow-right" size={16} />}
+                  {index === 0 && <Icon name="arrow-right" size={18} />}
                 </a>
               ))}
             </div>
@@ -77,7 +79,12 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
 
         {
           socials.length > 0 && (
-            <ul class="social-list hero-socials" aria-label="社交链接" data-reveal style="--reveal-delay: 240ms">
+            <ul
+              class="social-list hero-socials"
+              aria-label="社交链接"
+              data-reveal
+              style="--reveal-delay: 240ms"
+            >
               {socials.map((item) => (
                 <li>
                   <a
@@ -88,7 +95,7 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
                     aria-label={item.label}
                     title={item.label}
                   >
-                    <Icon name={item.icon} size={18} />
+                    <Icon name={item.icon} size={22} />
                   </a>
                 </li>
               ))}
@@ -99,7 +106,7 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
 
       <div class="hero-visual" data-reveal style="--reveal-delay: 100ms">
         <div class="avatar-frame">
-          {/* 字母头像垫在底层:没有头像或网络图片加载失败(触发 onerror 移除图片)时都会显示它 */}
+          {/* 字母头像垫在底层:没有头像或图片加载失败(触发 onerror 移除图片)时都会显示它 */}
           <span class="avatar-monogram" aria-hidden="true">{monogram}</span>
           {
             avatar && (
@@ -138,7 +145,7 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
 
 <style>
   .hero {
-    padding-top: calc(var(--header-h) + clamp(56px, 8vw, 96px));
+    padding-top: calc(var(--header-h) + clamp(44px, 6.5vw, 84px));
     padding-bottom: var(--section-pad);
   }
 
@@ -157,56 +164,76 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
   .hero-status {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-3);
     margin-bottom: var(--space-5);
+    padding: 6px 12px;
+    font-family: var(--font-pixel);
     font-size: 0.8125rem;
-    line-height: 1.4;
+    line-height: 1.5;
     color: var(--text-secondary);
+    background: var(--slot-deep);
+    border: 2px solid var(--outline);
+    box-shadow:
+      inset 2px 2px 0 rgb(0 0 0 / 0.5),
+      inset -2px -2px 0 rgb(255 255 255 / 0.07);
   }
 
   .status-dot {
     flex: none;
-    width: 7px;
-    height: 7px;
-    background: var(--accent);
-    border-radius: 50%;
+    width: 8px;
+    height: 8px;
+    background: var(--mc-green);
+    border: 1px solid var(--outline);
+    animation: blink 1.8s steps(2, end) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0.35;
+    }
   }
 
   .hero-title {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: 4px;
     margin-bottom: var(--space-4);
   }
 
   .hero-greet {
+    font-family: var(--font-pixel);
     font-size: 0.9375rem;
     font-weight: 400;
-    line-height: 1.4;
+    line-height: 1.5;
     color: var(--text-secondary);
   }
 
   .hero-name {
-    font-size: clamp(2.5rem, 5.4vw, 4rem);
-    font-weight: 650;
+    font-family: var(--font-main);
+    font-size: clamp(2.6rem, 5.8vw, 4.25rem);
+    font-weight: 700;
     line-height: 1.08;
-    letter-spacing: -0.035em;
-    color: var(--text);
+    letter-spacing: 0.01em;
+    color: #ffffff;
+    text-shadow: 4px 4px 0 #0e0f12;
   }
 
   .hero-tagline {
     margin-bottom: var(--space-3);
+    font-family: var(--font-main);
     font-size: 1.0625rem;
-    font-weight: 500;
-    line-height: 1.5;
-    color: var(--text);
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--accent);
+    text-shadow: 2px 2px 0 rgb(0 0 0 / 0.65);
   }
 
   .hero-intro {
     max-width: 34em;
     margin-bottom: var(--space-5);
+    font-family: var(--font-pixel);
     font-size: 1rem;
-    line-height: 1.8;
+    line-height: 1.95;
     color: var(--text-secondary);
   }
 
@@ -215,6 +242,7 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-5);
     margin-bottom: var(--space-6);
+    font-family: var(--font-pixel);
     font-size: 0.875rem;
     line-height: 1.5;
     color: var(--text-secondary);
@@ -226,22 +254,24 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
     gap: var(--space-2);
   }
 
-  .hero-meta :global(.icon) {
-    color: var(--text-muted);
+  .meta-icon {
+    display: inline-grid;
+    place-items: center;
+    color: var(--accent);
   }
 
   .hero-ctas {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
   }
 
   .hero-socials {
     margin-top: 0;
   }
 
-  /* 头像:干净的圆角方形,不做描边、光环和装饰 */
+  /* 头像:物品框样式(黑描边 + 内部斜面 + 底部稀有度饰条) */
   .hero-visual {
     grid-column: span 12;
     display: flex;
@@ -253,11 +283,27 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
     position: relative;
     display: grid;
     place-items: center;
-    width: 96px;
+    width: 112px;
     aspect-ratio: 1;
     overflow: hidden;
-    background: var(--surface-1);
-    border-radius: var(--radius-xl);
+    background-color: var(--slot-deep);
+    border: 3px solid var(--outline);
+    box-shadow:
+      inset 3px 3px 0 rgb(0 0 0 / 0.6),
+      inset -3px -3px 0 rgb(255 255 255 / 0.08),
+      6px 6px 0 rgb(0 0 0 / 0.4);
+  }
+
+  .avatar-frame::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    height: 8px;
+    background: var(--accent);
+    border-top: 2px solid var(--outline);
   }
 
   /* 支持仓库内本地图片或网络图片链接;加载成功后覆盖在字母头像上方 */
@@ -272,45 +318,72 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
 
   .avatar-monogram {
     font-family: var(--font-mono);
-    font-size: 2rem;
-    font-weight: 500;
+    font-size: 2.5rem;
+    font-weight: 700;
     line-height: 1;
     color: var(--text-muted);
+    text-shadow: 3px 3px 0 #0b0c0f;
   }
 
-  /* 数据概览:首页底部的等宽数字条 */
+  /* 数据概览:一排物品栏槽位,绿色经验数字 */
   .hero-stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: var(--space-5) var(--gutter);
-    margin-top: clamp(48px, 6vw, 80px);
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--line);
+    gap: var(--space-3);
+    margin-top: clamp(40px, 5vw, 64px);
   }
 
   .stat {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: 2px;
     min-width: 0;
+    padding: var(--space-4) var(--space-4) var(--space-3);
+    background-color: var(--slot);
+    border: 2px solid var(--outline);
+    box-shadow:
+      inset 2px 2px 0 rgb(0 0 0 / 0.55),
+      inset -2px -2px 0 rgb(255 255 255 / 0.08),
+      0 4px 0 rgb(0 0 0 / 0.4);
+    transition:
+      background-color 0.1s linear,
+      transform 0.1s linear;
+  }
+
+  .stat:hover {
+    background-color: var(--panel-dark);
+    transform: translateY(-2px);
+  }
+
+  /* 第一个槽位像快捷栏选中项:多一圈强调色边框 */
+  .stat:first-child {
+    box-shadow:
+      inset 2px 2px 0 rgb(0 0 0 / 0.55),
+      inset -2px -2px 0 rgb(255 255 255 / 0.08),
+      0 0 0 2px var(--accent),
+      0 4px 0 2px rgb(0 0 0 / 0.35);
   }
 
   .stat-value {
-    font-size: clamp(1.625rem, 2.4vw, 2rem);
-    font-weight: 500;
-    line-height: 1.15;
-    color: var(--text);
+    font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--mc-green);
+    text-shadow: 2px 2px 0 #0d1a0c;
     white-space: nowrap;
   }
 
   .stat-suffix {
     margin-left: var(--space-1);
+    font-family: var(--font-pixel);
     font-size: 0.875rem;
     font-weight: 400;
     color: var(--text-muted);
+    text-shadow: none;
   }
 
   .stat-label {
+    font-family: var(--font-pixel);
     font-size: 0.8125rem;
     line-height: 1.5;
     color: var(--text-secondary);
@@ -325,11 +398,11 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
       grid-column: span 5;
       order: 0;
       justify-content: flex-end;
+      padding-right: 6px;
     }
 
     .avatar-frame {
       width: min(100%, 340px);
-      border-radius: 28px;
     }
 
     .avatar-monogram {
@@ -339,11 +412,11 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
 
   @media (min-width: 600px) and (max-width: 899px) {
     .avatar-frame {
-      width: 140px;
+      width: 144px;
     }
 
     .avatar-monogram {
-      font-size: 2.75rem;
+      font-size: 3rem;
     }
   }
 </style>

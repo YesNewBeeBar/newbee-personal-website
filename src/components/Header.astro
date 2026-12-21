@@ -17,10 +17,10 @@ const profile = (await getProfile()).data;
 
 // 四套强调色预设(与 global.css 里的 [data-accent] 变量一一对应)
 const ACCENT_META = [
-  { id: 'mono', name: '黑白灰', color: '#f2f4f5' },
-  { id: 'emerald', name: '青绿', color: '#34d399' },
-  { id: 'violet', name: '蓝紫', color: '#a78bfa' },
-  { id: 'amber', name: '暖橙', color: '#fbbf24' },
+  { id: 'amber', name: '黄金', color: '#ffaa00' },
+  { id: 'emerald', name: '绿宝石', color: '#5fd35f' },
+  { id: 'violet', name: '紫水晶', color: '#b58cff' },
+  { id: 'mono', name: '铁灰', color: '#e8ebee' },
 ];
 const accentOptions = ACCENT_META.filter((item) => (ACCENTS.enabled ?? []).includes(item.id));
 const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 'A';
@@ -57,7 +57,7 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
               aria-label="切换强调色"
               title="切换强调色"
             >
-              <Icon name="palette" size={18} />
+              <Icon name="colors-swatch" size={20} />
               <span class="accent-dot" aria-hidden="true" />
             </button>
             <div class="accent-menu" id="accent-menu" data-accent-menu hidden>
@@ -73,7 +73,7 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
                   >
                     <span class="swatch" style={`--swatch:${accent.color}`} aria-hidden="true" />
                     <span>{accent.name}</span>
-                    <Icon name="check" size={14} class="check" />
+                    <Icon name="check" size={16} class="check" />
                   </button>
                 ))}
               </div>
@@ -105,7 +105,7 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
           <a href={`#${item.id}`} class="mobile-link" data-nav-link={item.id}>
             <span class="mobile-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
             <span>{item.label}</span>
-            <Icon name="arrow-right" size={16} />
+            <Icon name="arrow-right" size={18} />
           </a>
         ))
       }
@@ -121,18 +121,22 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
     display: flex;
     align-items: center;
     height: var(--header-h);
-    border-bottom: 1px solid transparent;
+    border-bottom: 2px solid transparent;
     transition:
-      background-color 0.25s ease,
-      border-color 0.25s ease;
+      background-color 0.15s linear,
+      border-color 0.15s linear,
+      box-shadow 0.15s linear;
   }
 
   .site-header.is-scrolled,
   .site-header.menu-open {
-    background: rgb(10 11 13 / 0.84);
-    border-bottom-color: var(--line);
-    -webkit-backdrop-filter: blur(16px) saturate(130%);
-    backdrop-filter: blur(16px) saturate(130%);
+    background-color: #22252b;
+    background-image: url('../assets/textures/stone.svg');
+    background-size: 48px 48px;
+    border-bottom-color: var(--outline);
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.08),
+      0 4px 0 rgb(0 0 0 / 0.35);
   }
 
   .header-inner {
@@ -155,64 +159,74 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
   .brand-mark {
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     font-family: var(--font-mono);
-    font-size: 0.875rem;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 700;
     line-height: 1;
-    color: var(--text);
-    background: var(--surface-2);
-    border-radius: var(--radius-sm);
-    transition: background-color 0.2s ease;
+    color: var(--accent-contrast);
+    background: var(--accent);
+    border: 2px solid var(--outline);
+    box-shadow:
+      inset 2px 2px 0 rgb(255 255 255 / 0.42),
+      inset -2px -3px 0 rgb(0 0 0 / 0.28),
+      0 3px 0 rgb(0 0 0 / 0.4);
+    transition:
+      transform 0.1s linear,
+      background-color 0.15s linear;
   }
 
   .brand:hover .brand-mark {
-    background: var(--surface-3);
+    background: var(--accent-hover);
+    transform: translateY(-1px);
   }
 
   .brand-name {
+    font-family: var(--font-main);
     font-size: 0.9375rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    text-shadow: var(--text-shadow);
     white-space: nowrap;
   }
 
-  /* 桌面端导航:纯文字 + 当前项下方强调色小圆点 */
+  /* 桌面端导航 */
   .nav {
     display: none;
     align-items: center;
-    gap: var(--space-1);
+    gap: 2px;
   }
 
   .nav-link {
-    position: relative;
     padding: var(--space-2) var(--space-3);
+    font-family: var(--font-main);
     font-size: 0.875rem;
-    line-height: 1.5;
+    font-weight: 700;
+    line-height: 1.4;
     color: var(--text-secondary);
+    text-shadow: 2px 2px 0 rgb(0 0 0 / 0.55);
     white-space: nowrap;
-    transition: color 0.2s ease;
+    border: 2px solid transparent;
+    transition:
+      color 0.1s linear,
+      background-color 0.1s linear;
   }
 
   .nav-link:hover {
-    color: var(--text);
+    color: #ffffff;
+    background: rgb(255 255 255 / 0.07);
   }
 
   .nav-link.is-active {
-    color: var(--text);
-  }
-
-  .nav-link.is-active::after {
-    content: '';
-    position: absolute;
-    bottom: 1px;
-    left: 50%;
-    width: 4px;
-    height: 4px;
-    margin-left: -2px;
-    background: var(--accent);
-    border-radius: 50%;
+    color: var(--accent);
+    background: var(--slot-deep);
+    border-color: var(--outline);
+    box-shadow:
+      inset 2px 2px 0 rgb(0 0 0 / 0.55),
+      inset -2px -2px 0 rgb(255 255 255 / 0.07);
+    text-shadow: 2px 2px 0 rgb(0 0 0 / 0.75);
   }
 
   /* 右侧按钮 */
@@ -230,26 +244,38 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
     width: 40px;
     height: 40px;
     color: var(--text-secondary);
-    border-radius: var(--radius-md);
+    background: var(--panel-dark);
+    border: 2px solid var(--outline);
+    box-shadow:
+      inset 2px 2px 0 rgb(255 255 255 / 0.11),
+      inset -2px -3px 0 rgb(0 0 0 / 0.42),
+      0 3px 0 rgb(0 0 0 / 0.38);
     transition:
-      background-color 0.2s ease,
-      color 0.2s ease;
+      background-color 0.1s linear,
+      color 0.1s linear,
+      transform 0.08s linear;
   }
 
   .icon-btn:hover {
-    color: var(--text);
-    background: var(--surface-2);
+    color: #ffffff;
+    background: var(--panel-raised);
+  }
+
+  .icon-btn:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 2px 2px 0 rgb(0 0 0 / 0.4),
+      inset -2px -2px 0 rgb(255 255 255 / 0.1);
   }
 
   .accent-dot {
     position: absolute;
-    right: 8px;
-    bottom: 8px;
-    width: 7px;
-    height: 7px;
+    right: 5px;
+    bottom: 5px;
+    width: 10px;
+    height: 10px;
     background: var(--accent);
-    border-radius: 50%;
-    box-shadow: 0 0 0 2px var(--bg);
+    border: 2px solid var(--outline);
   }
 
   /* 强调色面板 */
@@ -259,15 +285,18 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
 
   .accent-menu {
     position: absolute;
-    top: calc(100% + var(--space-2));
+    top: calc(100% + var(--space-3));
     right: 0;
     z-index: 120;
     width: 196px;
     padding: var(--space-2);
-    background: var(--surface-2);
-    border-radius: var(--radius-md);
-    box-shadow: 0 20px 48px -12px rgb(0 0 0 / 0.65);
-    animation: menu-in 0.16s var(--ease) both;
+    background: var(--panel-dark);
+    border: 2px solid var(--outline);
+    box-shadow:
+      inset 2px 2px 0 rgb(255 255 255 / 0.09),
+      inset -2px -2px 0 rgb(0 0 0 / 0.45),
+      0 6px 0 rgb(0 0 0 / 0.4);
+    animation: menu-in 0.12s steps(2, end) both;
   }
 
   .accent-menu[hidden] {
@@ -287,16 +316,18 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
 
   .accent-menu-title {
     padding: var(--space-1) var(--space-2) var(--space-2);
-    font-family: var(--font-mono);
+    font-family: var(--font-main);
     font-size: 0.6875rem;
+    font-weight: 700;
     line-height: 1.4;
     letter-spacing: 0.12em;
-    color: var(--text-muted);
+    color: var(--accent);
+    text-shadow: 2px 2px 0 rgb(0 0 0 / 0.6);
   }
 
   .accent-options {
     display: grid;
-    gap: 2px;
+    gap: var(--space-1);
   }
 
   .accent-option {
@@ -305,27 +336,31 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
     gap: var(--space-3);
     width: 100%;
     padding: var(--space-2);
+    font-family: var(--font-pixel);
     font-size: 0.875rem;
     line-height: 1.4;
     color: var(--text-secondary);
     text-align: left;
-    border-radius: var(--radius-sm);
+    border: 2px solid transparent;
     transition:
-      background-color 0.15s ease,
-      color 0.15s ease;
+      background-color 0.1s linear,
+      color 0.1s linear;
   }
 
   .accent-option:hover {
-    color: var(--text);
-    background: rgb(255 255 255 / 0.05);
+    color: #ffffff;
+    background: rgb(255 255 255 / 0.06);
   }
 
   .swatch {
     flex: none;
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     background: var(--swatch);
-    border-radius: 50%;
+    border: 2px solid var(--outline);
+    box-shadow:
+      inset 2px 2px 0 rgb(255 255 255 / 0.38),
+      inset -2px -2px 0 rgb(0 0 0 / 0.25);
   }
 
   .accent-option :global(.check) {
@@ -335,8 +370,12 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
   }
 
   .accent-option[aria-pressed='true'] {
-    color: var(--text);
-    background: rgb(255 255 255 / 0.06);
+    color: #ffffff;
+    background: var(--slot-deep);
+    border-color: var(--outline);
+    box-shadow:
+      inset 2px 2px 0 rgb(0 0 0 / 0.5),
+      inset -2px -2px 0 rgb(255 255 255 / 0.07);
   }
 
   .accent-option[aria-pressed='true'] :global(.check) {
@@ -348,27 +387,27 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
     position: relative;
     display: block;
     width: 18px;
-    height: 12px;
+    height: 14px;
   }
 
   .menu-bars span {
     position: absolute;
     left: 0;
     right: 0;
-    height: 1.5px;
+    height: 3px;
     background: currentColor;
-    border-radius: 2px;
+    box-shadow: 0 2px 0 rgb(0 0 0 / 0.35);
     transition:
-      transform 0.25s var(--ease),
-      top 0.25s var(--ease);
+      transform 0.12s steps(2, end),
+      top 0.12s steps(2, end);
   }
 
   .menu-bars span:nth-child(1) {
-    top: 2px;
+    top: 1px;
   }
 
   .menu-bars span:nth-child(2) {
-    top: 9px;
+    top: 10px;
   }
 
   .menu-toggle[aria-expanded='true'] .menu-bars span:nth-child(1) {
@@ -389,10 +428,14 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
     right: 0;
     max-height: calc(100svh - var(--header-h));
     overflow-y: auto;
-    background: #0b0d0f;
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.6);
-    animation: panel-in 0.22s var(--ease) both;
+    background-color: #191c21;
+    background-image: url('../assets/textures/stone.svg');
+    background-size: 48px 48px;
+    border-bottom: 2px solid var(--outline);
+    box-shadow:
+      inset 0 -2px 0 rgb(255 255 255 / 0.06),
+      0 6px 0 rgb(0 0 0 / 0.4);
+    animation: panel-in 0.16s steps(3, end) both;
   }
 
   .mobile-panel[hidden] {
@@ -413,17 +456,25 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
   .mobile-nav {
     display: flex;
     flex-direction: column;
-    padding-block: var(--space-3) var(--space-5);
+    padding-block: var(--space-3) var(--space-4);
   }
 
   .mobile-link {
     display: flex;
     align-items: center;
     gap: var(--space-4);
-    padding: var(--space-4) var(--space-1);
+    padding: var(--space-4) var(--space-2);
+    font-family: var(--font-main);
     font-size: 1rem;
+    font-weight: 700;
     color: var(--text-secondary);
-    transition: color 0.2s ease;
+    text-shadow: 2px 2px 0 rgb(0 0 0 / 0.55);
+    border-bottom: 2px solid rgb(0 0 0 / 0.32);
+    transition: color 0.1s linear;
+  }
+
+  .mobile-link:last-child {
+    border-bottom: none;
   }
 
   .mobile-num {
@@ -436,11 +487,12 @@ const monogram = Array.from((profile.logo || profile.name || 'A').trim())[0] ?? 
   .mobile-link :global(.icon) {
     margin-left: auto;
     color: var(--text-muted);
-    opacity: 0.6;
+    opacity: 0.7;
   }
 
+  .mobile-link:hover,
   .mobile-link.is-active {
-    color: var(--text);
+    color: var(--accent);
   }
 
   .mobile-link.is-active .mobile-num,

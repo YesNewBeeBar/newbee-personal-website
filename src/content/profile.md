@@ -30,9 +30,9 @@ highlights:
   - icon: 'clock'
     text: 'UTC+8'
 
-# 图标名用单色线性图标(lucide),常用可选:
+# 图标名用像素图标(Pixelarticons,常见 Lucide 名字会自动映射),常用可选:
 #   map-pin / briefcase / clock / globe / code / terminal / layers / mail / link / send / rss / github
-#   gamepad-2 / users / message-square / heart / moon / mic / book-open / package / pickaxe
+#   gamepad-2 / users / message-square / heart / moon / mic / book-open / package / pickaxe / gem
 # 也支持品牌图标:simple-icons:bilibili / simple-icons:zhihu / simple-icons:wechat / simple-icons:juejin / simple-icons:qq
 
 # ── 数据概览(显示在首页下方,等宽数字;不想要就写 stats: [])──────────

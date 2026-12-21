@@ -9,13 +9,13 @@
  */
 
 // ───────────────────────── 强调色预设 ─────────────────────────
-// 四种预设:mono 黑白灰 / emerald 青绿 / violet 蓝紫 / amber 暖橙
-// 页面默认只用中性色 + 强调色点缀(主按钮、导航当前项、序号、状态点),其余全部是灰阶。
+// 四种预设:amber MC 金 / emerald 苦力怕绿 / violet 紫水晶 / mono 铁灰
+// 页面用灰阶石头面板打底,强调色只用于标题序号、导航当前项、图标、悬停高亮等点缀。
 export const ACCENTS = {
-  /** 默认强调色:mono | emerald | violet | amber */
-  default: 'mono',
+  /** 默认强调色:amber | emerald | violet | mono */
+  default: 'amber',
   /** 导航栏允许访客切换的预设;只留一个就自动隐藏切换按钮 */
-  enabled: ['mono', 'emerald', 'violet', 'amber'],
+  enabled: ['amber', 'emerald', 'violet', 'mono'],
 };
 
 // ───────────────────────── 留言板(Giscus) ─────────────────────────

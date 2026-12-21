@@ -37,24 +37,24 @@ const giscusConfig: Record<string, string> = {
       subtitle="使用 GitHub 账号登录后留言,内容公开展示。"
     />
 
-    <div class="guestbook-wrap" data-reveal>
+    <div class="guestbook-wrap mc-panel" data-reveal>
       {
         giscusReady ? (
           <div class="giscus-host" data-giscus data-giscus-config={JSON.stringify(giscusConfig)}>
             <p class="giscus-loading">
-              <Icon name="message-circle" size={18} />
+              <Icon name="message-text" size={20} />
               留言加载中…
             </p>
           </div>
         ) : (
           <div class="guestbook-empty">
-            <span class="empty-icon" aria-hidden="true">
-              <Icon name="message-circle" size={22} />
+            <span class="empty-icon mc-slot" aria-hidden="true">
+              <Icon name="message" size={26} />
             </span>
             <p class="empty-text">{GUESTBOOK.placeholder}</p>
             {email && (
               <a href={`mailto:${email}`} class="btn btn-secondary">
-                <Icon name="mail" size={16} />
+                <Icon name="mail" size={18} />
                 发邮件
               </a>
             )}
@@ -68,12 +68,17 @@ const giscusConfig: Record<string, string> = {
 <style>
   .guestbook-wrap {
     padding: var(--space-5);
-    background: var(--surface-1);
-    border-radius: var(--radius-xl);
   }
 
+  /* 留言区做成内凹的深色槽,让 Giscus 的深色主题融进 MC 面板 */
   .giscus-host {
     min-height: 160px;
+    padding: var(--space-4);
+    background: var(--slot-deep);
+    border: 2px solid var(--outline);
+    box-shadow:
+      inset 2px 2px 0 rgb(0 0 0 / 0.55),
+      inset -2px -2px 0 rgb(255 255 255 / 0.06);
   }
 
   .giscus-loading {
@@ -81,7 +86,8 @@ const giscusConfig: Record<string, string> = {
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
-    padding: var(--space-8) var(--space-4);
+    padding: var(--space-7) var(--space-4);
+    font-family: var(--font-pixel);
     font-size: 0.875rem;
     color: var(--text-muted);
   }
@@ -98,16 +104,15 @@ const giscusConfig: Record<string, string> = {
   .empty-icon {
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
     color: var(--text-secondary);
-    background: var(--surface-3);
-    border-radius: var(--radius-md);
   }
 
   .empty-text {
+    font-family: var(--font-pixel);
     font-size: 0.9375rem;
-    line-height: 1.75;
+    line-height: 1.8;
     color: var(--text-secondary);
   }
 

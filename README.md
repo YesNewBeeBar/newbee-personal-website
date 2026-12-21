@@ -20,7 +20,7 @@ Minecraft 基岩版附加包开发者,也写 Python / Kotlin 工具。
 
 这是个人主页 **[yesnewbeebar.github.io/newbee-personal-website](https://yesnewbeebar.github.io/newbee-personal-website/)** 的源码仓库。
 
-一个深色极简风格的单页站点:用 Astro 静态构建,页面内容全部由 Markdown 驱动,推送到 `main` 后由 GitHub Actions 自动部署到 GitHub Pages。图标与字体都打包进站点,不依赖外部资源 CDN。
+一个 **Minecraft 低像素风格**的单页站点:深板岩像素底纹、石头斜面面板、附魔紫边框的物品提示框卡片、物品栏凹槽与经验绿数字,搭配 Monocraft + 缝合像素字体。用 Astro 静态构建,页面内容全部由 Markdown 驱动,推送到 `main` 后由 GitHub Actions 自动部署到 GitHub Pages。图标与字体都打包进站点,不依赖外部资源 CDN。
 
 - **主帖数据**(苦力怕论坛《石头工艺&磐石之旅》,截至 2026-12-17):浏览 108 万+ · 回复 20,908 · 附件下载 6.3 万+ · 4 种语言版本
 
@@ -49,10 +49,11 @@ Minecraft 基岩版附加包开发者,也写 Python / Kotlin 工具。
 ## 设计与技术
 
 - **框架**:[Astro](https://astro.build) 7,纯静态输出,无前端框架运行时
-- **设计系统**:12 列栅格 + 8px 间距刻度;中性灰阶 + 1 个强调色(黑白灰 / 青绿 / 蓝紫 / 暖橙四套预设,访客可切换);以留白与卡片底色区分层级,不使用装饰性描边、渐变与发光
-- **字体**:[Inter](https://fontsource.org/fonts/inter)(英文无衬线)与 [JetBrains Mono](https://fontsource.org/fonts/jetbrains-mono)(等宽数字,`tabular-nums` 对齐)
-- **图标**:[Iconify](https://iconify.design) 的 Lucide 单色线性图标与 Simple Icons 品牌图标,构建时内联为 SVG
-- **交互**:原生 TypeScript —— 滚动显现、导航高亮、强调色切换、移动端菜单、卡片高光、复制邮箱、Giscus 懒加载;尊重系统"减弱动效"设置
+- **MC 像素设计系统**:12 列栅格 + 8px 间距刻度;程序生成的深板岩 / 石头像素纹理;2px 黑描边 + 亮暗斜面(bevel)的石头面板与物品栏槽位;项目卡片做成 MC 物品提示框(深紫黑底 + 附魔紫渐变边框 + 鼠标跟随微光);数据数字用经验绿,链接用附魔青
+- **强调色预设**:黄金(默认)/ 绿宝石 / 紫水晶 / 铁灰四套,访客可在右上角切换,选择会记在本地
+- **字体**:[Monocraft](https://github.com/IdreesInc/Monocraft)(Minecraft 风格西文与数字,SIL OFL)与 [缝合像素字体 Fusion Pixel](https://github.com/TakWolf/fusion-pixel-font)(中文 12px 像素字体,SIL OFL),均为本地 woff2,子集转换后共约 800 KB
+- **图标**:[Pixelarticons](https://github.com/halfmage/pixelarticons)(像素图标,MIT)为主,缺失时回退 Lucide / Simple Icons,构建时内联为 SVG
+- **交互**:原生 TypeScript —— 滚动显现、导航高亮、强调色切换、移动端菜单、卡片微光、复制邮箱、Giscus 懒加载;尊重系统"减弱动效"设置
 - **评论**:[Giscus](https://giscus.app)
 - **部署**:GitHub Actions → GitHub Pages
 
@@ -72,8 +73,11 @@ npm run preview  # 预览构建结果
 ```text
 .
 ├─ .github/workflows/deploy.yml   GitHub Actions 构建与部署
-├─ public/                        头像、项目封面、favicon 等静态资源
+├─ public/                        头像、项目封面、友链头像、favicon、字体许可文本
 ├─ src/
+│  ├─ assets/
+│  │  ├─ fonts/                   Monocraft + Fusion Pixel 像素字体(woff2)
+│  │  └─ textures/                程序生成的深板岩 / 石头像素纹理(SVG)
 │  ├─ content/                    站点内容(Markdown)
 │  │  ├─ profile.md               站点信息与首页名片
 │  │  ├─ about.md                 关于我、技能与经历
@@ -81,10 +85,10 @@ npm run preview  # 预览构建结果
 │  │  └─ friends/*.md             友链
 │  ├─ data/site.config.ts         强调色预设、Giscus、访问统计
 │  ├─ components/                 各板块组件
-│  ├─ layouts/BaseLayout.astro    页面骨架、SEO、字体
-│  ├─ pages/                      首页与 404
+│  ├─ layouts/BaseLayout.astro    页面骨架、SEO、主题色恢复
+│  ├─ pages/                      首页与 404(死亡界面风格)
 │  ├─ scripts/main.ts             交互脚本
-│  └─ styles/global.css           设计系统变量与全局样式
+│  └─ styles/global.css           设计系统变量、MC 面板 / 按钮 / Markdown 样式
 ├─ astro.config.mjs
 └─ package.json
 ```
@@ -92,4 +96,6 @@ npm run preview  # 预览构建结果
 ## 说明
 
 - 页面中的个人资料、项目截图与美术资源版权归 NewBee / 星屹工作室(CTN STUDIO)所有,未经许可请勿单独提取或用于商业项目;《石头工艺》《磐石之旅》的代码与美术资源许可详见 [CTNStudio/StoneAdventure](https://github.com/CTNStudio/StoneAdventure)。
+- 站点使用的开源资源:[Monocraft](https://github.com/IdreesInc/Monocraft)(SIL OFL 1.1)、[Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font)(SIL OFL 1.1)、[Pixelarticons](https://github.com/halfmage/pixelarticons)(MIT)、[Lucide](https://lucide.dev)(ISC)、[Simple Icons](https://simpleicons.org)(CC0),许可文本见 `public/licenses/`。
+- 页面中的石头 / 深板岩纹理为程序生成的原创像素图,未使用游戏原始素材。
 - 欢迎参考本站的结构与样式;对页面内容或展示有建议的话,可以在 [Issues](https://github.com/YesNewBeeBar/newbee-personal-website/issues) 留言。

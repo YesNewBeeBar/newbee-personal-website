@@ -1,6 +1,4 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import { ACCENTS, ANALYTICS } from '../data/site.config';
 import { getProfile } from '../utils/content';
@@ -31,7 +29,7 @@ const analyticsOn = Boolean(ANALYTICS.enabled && ANALYTICS.websiteId && ANALYTIC
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={profile.name} />
-    <meta name="theme-color" content="#0a0b0d" />
+    <meta name="theme-color" content="#15171b" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="canonical" href={canonical} />
